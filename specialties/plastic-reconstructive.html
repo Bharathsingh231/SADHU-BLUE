@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plastic and Reconstructive Surgery | SADHU MULTI SPECIALITY HOSPITAL AND REHABILITATION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body data-prefix="../">
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="../index.html" class="brand-lockup">
+        <div class="brand-emblem">
+          <img src="../images/sadhu-emblem.png" alt="Sadhu Hospital Emblem" />
+        </div>
+        <div>
+          <div class="brand-text-top">SADHU MULTI SPECIALITY HOSPITAL</div>
+          <div class="brand-text-sub">AND REHABILITATION</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="../index.html" class="nav-link ">Home</a><a href="../about.html" class="nav-link ">About</a><a href="../specialties.html" class="nav-link active">Specialities</a><a href="../doctors.html" class="nav-link ">Doctors</a><a href="../facilities.html" class="nav-link ">Facilities</a><a href="../blog.html" class="nav-link ">Blog</a><a href="../contact.html" class="nav-link ">Contact</a>
+        <a href="../operate.html" class="nav-link-ot">
+          <span class="pulse-ring-wrap" style="color:#0b63d6"></span>
+          Operate at Sadhu
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="globalSearchBtn" type="button" class="icon-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <a href="../emergency.html" class="btn btn-emergency btn-sm hide-sm">Emergency</a>
+        <a href="../book.html" class="btn btn-primary btn-sm hide-sm">Book Visit</a>
+        <button id="menuBtn" type="button" class="icon-btn hamburger" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="../operate.html" style="background:var(--blue-soft);color:var(--blue-primary);font-weight:800;text-align:center">Operate at Sadhu</a>
+      <a href="../index.html">Home</a><a href="../about.html">About</a><a href="../specialties.html">Specialities</a><a href="../doctors.html">Doctors</a><a href="../facilities.html">Facilities</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+        <a href="../emergency.html" class="btn btn-emergency btn-sm">Emergency</a>
+        <a href="../book.html" class="btn btn-primary btn-sm">Book Visit</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="searchModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:560px">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--blue-border)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b63d6" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Search specialities, surgeries or doctors..." style="border:0;outline:none;width:100%;font-size:14.5px" />
+        <button id="searchClose" type="button" class="icon-btn" style="width:32px;height:32px">✕</button>
+      </div>
+      <div id="searchResults" style="padding:18px 20px"></div>
+    </div>
+  </div>
+
+  <main>
+  <section class="page-hero"><div class="container"><a id="sdBack" href="../specialties.html" style="font-size:12.5px;font-weight:700;color:#bae6fd;display:inline-block;margin-bottom:10px">← Back to all Specialities</a><div><span id="sdBadge" class="pill" style="display:none;background:rgba(255,255,255,0.22);color:#fff;margin-bottom:10px"></span></div><h1 id="sdTitle">Plastic and Reconstructive Surgery</h1><p id="sdDesc">Scar revision, skin grafting, burn contracture release and precision tissue repair.</p><div style="margin-top:18px"><a id="sdBookTop" href="../book.html?specialty=Plastic%20%26%20Reconstructive" class="btn btn-white btn-sm">Book Consultation →</a></div></div></section>
+  <section class="section section-tint"><div class="container"><div id="sdSubWrap" style="display:none;margin-bottom:38px"><h2 class="section-title" style="font-size:24px;margin:0 0 18px">Sub-Specialities in This Department</h2><div id="sdSubGrid" class="grid-3"></div></div><h2 class="section-title" style="font-size:24px;margin:0 0 18px">Procedures &amp; Services</h2><div id="sdGrid" class="grid-3"></div></div></section></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="brand-emblem" style="width:46px;height:46px"><img src="../images/sadhu-emblem.png" alt="Sadhu Logo"/></div>
+            <div>
+              <div style="font-weight:800;color:#fff;font-size:14px;line-height:1.2">SADHU MULTI SPECIALITY HOSPITAL</div>
+              <div style="font-size:10.5px;color:#7dd3fc;font-weight:700;letter-spacing:0.08em">AND REHABILITATION</div>
+            </div>
+          </div>
+          <p style="font-size:13.5px;color:#bfdbfe;margin:0;line-height:1.6">Bright, patient-first day-care surgical theatres, 24/7 ventilator ICU and integrated rehabilitation in Kachiguda, Hyderabad.</p>
+        </div>
+        <div>
+          <h4>Specialities &amp; Care</h4>
+          <ul>
+            <li><a href="../specialties.html">All 12 Specialities</a></li>
+            <li><a href="../rehabilitation.html">Rehabilitation Services</a></li>
+            <li><a href="../doctors.html">Doctors &amp; Team</a></li>
+            <li><a href="../facilities.html">Facilities</a></li>
+            <li><a href="../gallery.html">Gallery &amp; Videos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hospital Links</h4>
+          <ul>
+            <li><a href="../operate.html" style="color:#7dd3fc;font-weight:700">Operate at Sadhu</a></li>
+            <li><a href="../book.html">Book an Appointment</a></li>
+            <li><a href="../emergency.html" style="color:#fca5a5">24/7 Emergency &amp; Ambulance</a></li>
+            <li><a href="../patient-guide.html">Patient Guide &amp; FAQ</a></li>
+            <li><a href="../blog.html">Blog &amp; Health Guides</a></li>
+            <li><a href="../legal.html">Privacy &amp; Patient Rights</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit &amp; 24/7 Helpline</h4>
+          <ul>
+            <li><a data-contact="landline" href="tel:+914029345566" style="color:#fff;font-weight:700">+91 40 2934 5566</a></li>
+            <li><a data-contact="mobile" href="tel:+919963225333" style="color:#fff;font-weight:700">+91 99632 25333</a></li>
+            <li><a data-contact="email" href="mailto:sadhuhospitals@gmail.com">sadhuhospitals@gmail.com</a></li>
+            <li data-contact="hours" style="font-size:12px;color:#93c5fd">24/7 Emergency, Critical Care & Helpline · OPD: Mon–Sat, 9:00 AM – 8:00 PM</li>
+            <li data-contact="address" style="font-size:12.5px;color:#bfdbfe;line-height:1.5">Kachiguda Station Rd, beside D-Mart, opp. Kumar Theatre, Railway Quarters, Kachiguda, Hyderabad, Telangana 500027</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sadhu Multi Speciality Hospital and Rehabilitation, Kachiguda, Hyderabad.</span>
+        <span>Designed and developed by <a href="https://codevoper.com" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:800;text-decoration:underline">Codevoper</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Logo ONLY Floating Button -->
+  <a data-wa-link href="https://wa.me/919963225333" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6 0-5.9 4.8-10.6 10.7-10.6S26.6 10.1 26.6 16 21.9 26.6 16 26.6zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3s0-.5.1-.7c.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5s.1-.4 0-.5c-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.5 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.7-.4z"/></svg></a>
+
+  <div class="mobile-bar">
+    <a data-contact="mobile" href="tel:+919963225333" style="background:var(--blue-soft);color:var(--blue-navy)">Call</a>
+    <a data-wa-link href="https://wa.me/919963225333" target="_blank" style="background:#dcfce7;color:#15803d">WhatsApp</a>
+    <a href="../book.html" style="background:var(--blue-primary);color:#fff">Book Visit</a>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+  (function(){
+    var st=window.getSadhuState();
+    var q=new URLSearchParams(location.search);
+    var slug="plastic-reconstructive";
+    var sp=st.specialties.find(function(x){return x.slug===slug;}) || st.specialties[0];
+    if(!sp) return;
+    document.title=(sp.fullTitle||sp.name)+" — Sadhu Multi Speciality Hospital and Rehabilitation";
+    document.getElementById("sdTitle").textContent=sp.fullTitle||sp.name;
+    document.getElementById("sdDesc").textContent=sp.shortDesc||"";
+    document.getElementById("sdBookTop").href="../book.html?specialty="+encodeURIComponent(sp.name);
+    if(sp.isSub && sp.parentSlug){
+      var par=st.specialties.find(function(x){return x.slug===sp.parentSlug;});
+      if(par){
+        document.getElementById("sdBack").innerHTML='← Back to '+par.name+' / Specialities';
+        document.getElementById("sdBack").href=window.sadhuSpecUrl(par,"../");
+        document.getElementById("sdBadge").style.display="inline-flex";
+        document.getElementById("sdBadge").textContent="Sub-Speciality under "+par.name;
+      }
+    }
+    // Render nested sub-specialities if this is a Main speciality
+    var subs=st.specialties.filter(function(x){return x.isSub && x.parentSlug===sp.slug && x.visible!==false;});
+    var subWrap=document.getElementById("sdSubWrap");
+    if(subs.length && subWrap){
+      subWrap.style.display="block";
+      document.getElementById("sdSubGrid").innerHTML=subs.map(function(sb){
+        return '<div class="card"><div class="card-img-wrap"><img src="'+window.sadhuImgUrl(sb.image,"../")+'" alt="'+(sb.fullTitle||sb.name)+'" class="card-img" style="height:185px"/></div><div class="card-body"><div><span class="cat-pill-sub">Sub-Speciality · '+(sb.otLevel||"OT")+'</span><h3 style="font-size:18px;margin:10px 0 6px">'+(sb.fullTitle||sb.name)+'</h3><p style="font-size:13.5px;color:var(--text-body);margin:0">'+sb.shortDesc+'</p></div><div style="display:flex;gap:8px;margin-top:16px"><a href="'+window.sadhuSpecUrl(sb,"../")+'" class="btn btn-primary btn-sm" style="flex:1">Explore →</a><a href="../book.html?specialty='+encodeURIComponent(sb.name)+'" class="btn btn-outline-blue btn-sm">Book</a></div></div></div>';
+      }).join("");
+    }
+    var pool=[sp.image,"images/service5.jpg","images/service6.jpg","images/service2.jpg","images/service11.jpeg","images/gallery3.jpg"];
+    var items = sp.slug==="rehabilitation" && !sp.isSub ? st.rehab : (sp.procedures||[]).map(function(p,i){ return { title:p, desc:"Performed under "+(sp.fullTitle||sp.name)+" ("+(sp.otLevel||"Clinical Care")+") with pre-procedure assessment and monitored recovery.", image:pool[i%pool.length] }; });
+    document.getElementById("sdGrid").innerHTML=items.map(function(it){
+      return '<div class="card"><div class="card-img-wrap"><img src="'+window.sadhuImgUrl(it.image,"../")+'" alt="'+it.title+'" class="card-img" style="height:190px"/></div><div class="card-body"><div><h2 style="font-size:17px;margin:0 0 8px">'+it.title+'</h2><p style="font-size:13.5px;color:var(--text-body);margin:0">'+it.desc+'</p></div><a href="../book.html?specialty='+encodeURIComponent(sp.name)+'&service='+encodeURIComponent(it.title)+'" class="btn btn-outline-blue btn-sm" style="margin-top:16px;width:100%">Book Consultation →</a></div></div>';
+    }).join("");
+  })();
+  </script>
+</body>
+</html>

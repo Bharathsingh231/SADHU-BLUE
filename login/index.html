@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Login Portal | SADHU MULTI SPECIALITY HOSPITAL AND REHABILITATION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body data-prefix="../">
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="../index.html" class="brand-lockup">
+        <div class="brand-emblem">
+          <img src="../images/sadhu-emblem.png" alt="Sadhu Hospital Emblem" />
+        </div>
+        <div>
+          <div class="brand-text-top">SADHU MULTI SPECIALITY HOSPITAL</div>
+          <div class="brand-text-sub">AND REHABILITATION</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="../index.html" class="nav-link ">Home</a><a href="../about.html" class="nav-link ">About</a><a href="../specialties.html" class="nav-link ">Specialities</a><a href="../doctors.html" class="nav-link ">Doctors</a><a href="../facilities.html" class="nav-link ">Facilities</a><a href="../blog.html" class="nav-link ">Blog</a><a href="../contact.html" class="nav-link ">Contact</a>
+        <a href="../operate.html" class="nav-link-ot">
+          <span class="pulse-ring-wrap" style="color:#0b63d6"></span>
+          Operate at Sadhu
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="globalSearchBtn" type="button" class="icon-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <a href="../emergency.html" class="btn btn-emergency btn-sm hide-sm">Emergency</a>
+        <a href="../book.html" class="btn btn-primary btn-sm hide-sm">Book Visit</a>
+        <button id="menuBtn" type="button" class="icon-btn hamburger" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="../operate.html" style="background:var(--blue-soft);color:var(--blue-primary);font-weight:800;text-align:center">Operate at Sadhu</a>
+      <a href="../index.html">Home</a><a href="../about.html">About</a><a href="../specialties.html">Specialities</a><a href="../doctors.html">Doctors</a><a href="../facilities.html">Facilities</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+        <a href="../emergency.html" class="btn btn-emergency btn-sm">Emergency</a>
+        <a href="../book.html" class="btn btn-primary btn-sm">Book Visit</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="searchModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:560px">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--blue-border)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b63d6" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Search specialities, surgeries or doctors..." style="border:0;outline:none;width:100%;font-size:14.5px" />
+        <button id="searchClose" type="button" class="icon-btn" style="width:32px;height:32px">✕</button>
+      </div>
+      <div id="searchResults" style="padding:18px 20px"></div>
+    </div>
+  </div>
+
+  <main>
+<section class="section section-tint"><div class="container">
+  <div id="lgLock" class="panel-box" style="max-width:440px;margin:40px auto;text-align:center">
+    <div class="eyebrow">Protected Portal</div>
+    <h1 style="margin:6px 0 8px;font-size:26px;color:var(--blue-navy)">Sadhu Hospital Login</h1>
+    <p style="font-size:13px;color:var(--text-body);margin:0 0 22px">Enter your assigned password to open your dashboard (Admin or Developer Mode).</p>
+    <form id="lgForm" style="display:grid;gap:14px;text-align:left">
+      <div class="form-field"><label>Password</label><input id="lgPass" type="password" required placeholder="Enter password" class="input"/></div>
+      <div id="lgErr" style="display:none;color:var(--emergency);font-size:12.5px;font-weight:700">Invalid password. Please try again.</div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Sign In</button>
+    </form>
+  </div>
+
+  <div id="lgApp" style="display:none">
+    <div class="panel-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+      <div><span id="lgRolePill" class="pill">Mode</span><h1 id="lgHeading" style="margin:6px 0 0;font-size:26px">Console</h1></div>
+      <button id="lgLogout" class="btn btn-outline-blue btn-sm">Sign Out</button>
+    </div>
+    <div id="lgTabs" class="admin-tabs"></div>
+    <div id="lgContent"></div>
+  </div>
+</div></section></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="brand-emblem" style="width:46px;height:46px"><img src="../images/sadhu-emblem.png" alt="Sadhu Logo"/></div>
+            <div>
+              <div style="font-weight:800;color:#fff;font-size:14px;line-height:1.2">SADHU MULTI SPECIALITY HOSPITAL</div>
+              <div style="font-size:10.5px;color:#7dd3fc;font-weight:700;letter-spacing:0.08em">AND REHABILITATION</div>
+            </div>
+          </div>
+          <p style="font-size:13.5px;color:#bfdbfe;margin:0;line-height:1.6">Bright, patient-first day-care surgical theatres, 24/7 ventilator ICU and integrated rehabilitation in Kachiguda, Hyderabad.</p>
+        </div>
+        <div>
+          <h4>Specialities &amp; Care</h4>
+          <ul>
+            <li><a href="../specialties.html">All 12 Specialities</a></li>
+            <li><a href="../rehabilitation.html">Rehabilitation Services</a></li>
+            <li><a href="../doctors.html">Doctors &amp; Team</a></li>
+            <li><a href="../facilities.html">Facilities</a></li>
+            <li><a href="../gallery.html">Gallery &amp; Videos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hospital Links</h4>
+          <ul>
+            <li><a href="../operate.html" style="color:#7dd3fc;font-weight:700">Operate at Sadhu</a></li>
+            <li><a href="../book.html">Book an Appointment</a></li>
+            <li><a href="../emergency.html" style="color:#fca5a5">24/7 Emergency &amp; Ambulance</a></li>
+            <li><a href="../patient-guide.html">Patient Guide &amp; FAQ</a></li>
+            <li><a href="../blog.html">Blog &amp; Health Guides</a></li>
+            <li><a href="../legal.html">Privacy &amp; Patient Rights</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit &amp; 24/7 Helpline</h4>
+          <ul>
+            <li><a data-contact="landline" href="tel:+914029345566" style="color:#fff;font-weight:700">+91 40 2934 5566</a></li>
+            <li><a data-contact="mobile" href="tel:+919963225333" style="color:#fff;font-weight:700">+91 99632 25333</a></li>
+            <li><a data-contact="email" href="mailto:sadhuhospitals@gmail.com">sadhuhospitals@gmail.com</a></li>
+            <li data-contact="hours" style="font-size:12px;color:#93c5fd">24/7 Emergency, Critical Care & Helpline · OPD: Mon–Sat, 9:00 AM – 8:00 PM</li>
+            <li data-contact="address" style="font-size:12.5px;color:#bfdbfe;line-height:1.5">Kachiguda Station Rd, beside D-Mart, opp. Kumar Theatre, Railway Quarters, Kachiguda, Hyderabad, Telangana 500027</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sadhu Multi Speciality Hospital and Rehabilitation, Kachiguda, Hyderabad.</span>
+        <span>Designed and developed by <a href="https://codevoper.com" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:800;text-decoration:underline">Codevoper</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Logo ONLY Floating Button -->
+  <a data-wa-link href="https://wa.me/919963225333" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6 0-5.9 4.8-10.6 10.7-10.6S26.6 10.1 26.6 16 21.9 26.6 16 26.6zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3s0-.5.1-.7c.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5s.1-.4 0-.5c-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.5 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.7-.4z"/></svg></a>
+
+  <div class="mobile-bar">
+    <a data-contact="mobile" href="tel:+919963225333" style="background:var(--blue-soft);color:var(--blue-navy)">Call</a>
+    <a data-wa-link href="https://wa.me/919963225333" target="_blank" style="background:#dcfce7;color:#15803d">WhatsApp</a>
+    <a href="../book.html" style="background:var(--blue-primary);color:#fff">Book Visit</a>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+(function(){
+  var PREFIX = "../";
+  var mode = null, tab = "dashboard", apptFilter = "All";
+  var ADMIN_TABS = [["dashboard","Dashboard"],["appointments","Booking & Appointments"],["ot","OT & Facility Bookings"],["contacts","Contacts & Hours"]];
+  var DEV_TABS = [["hero","Hero & Home Images"],["doctors","Doctors"],["specialties","Specialities & Sub-Specialities"],["facilities","Facilities"],["gallery","Gallery & Videos"],["faqs","FAQs"],["blogs","Blogs (Block Editor)"],["log","Activity Log"]];
+
+  function fixP(src){ if(!src) return ""; if(src.indexOf("data:")===0||src.indexOf("http")===0) return src; return PREFIX + src.replace(/^(\.\.\/|\.\/)/,""); }
+  function readFileAsDataUrl(file, cb){ var r=new FileReader(); r.onload=function(){cb(r.result);}; r.readAsDataURL(file); }
+
+  function render(){
+    var st = window.getSadhuState();
+    var TABS = mode==="admin" ? ADMIN_TABS : DEV_TABS;
+    document.getElementById("lgRolePill").textContent = mode==="admin" ? "Admin Mode" : "Developer Mode";
+    document.getElementById("lgHeading").textContent = mode==="admin" ? "Sadhu Hospital Admin Dashboard" : "Sadhu Hospital Developer Studio";
+    document.getElementById("lgTabs").innerHTML = TABS.map(function(t){ return '<button data-t="'+t[0]+'" class="admin-tab '+(t[0]===tab?'active':'')+'">'+t[1]+'</button>'; }).join("");
+    document.querySelectorAll("[data-t]").forEach(function(b){ b.onclick=function(){ tab=b.dataset.t; render(); }; });
+    var c = document.getElementById("lgContent");
+
+    /* =================== ADMIN MODE =================== */
+    if(tab==="dashboard"){
+      var pend=st.appointments.filter(function(a){return a.status==="Pending";}).length;
+      var pendOt=(st.otBookings||[]).filter(function(o){return o.state==="Pending";}).length;
+      c.innerHTML = '<div class="grid-3">' +
+        '<button id="gAp" class="panel-box" style="text-align:left;cursor:pointer;border-color:#f59e0b;background:#fffbeb"><div style="font-size:12px;font-weight:800;color:#b45309">Pending Appointments</div><div style="font-size:36px;font-weight:800;color:#92400e;margin:8px 0">'+pend+'</div><div style="font-size:12px;font-weight:700">Open →</div></button>' +
+        '<button id="gOt" class="panel-box" style="text-align:left;cursor:pointer;border-color:#38bdf8;background:#f0f9ff"><div style="font-size:12px;font-weight:800;color:#0369a1">Pending OT / Facility Bookings</div><div style="font-size:36px;font-weight:800;color:#0c4a6e;margin:8px 0">'+pendOt+'</div><div style="font-size:12px;font-weight:700">Open →</div></button>' +
+        '<div class="panel-box"><div style="font-size:12px;font-weight:700;color:var(--text-muted)">Total Appointments</div><div style="font-size:36px;font-weight:800;color:var(--blue-primary);margin-top:8px">'+st.appointments.length+'</div></div>' +
+      '</div>';
+      document.getElementById("gAp").onclick=function(){apptFilter="Pending";tab="appointments";render();};
+      document.getElementById("gOt").onclick=function(){tab="ot";render();};
+    }
+    else if(tab==="appointments"){
+      var filters=["All","Pending","Confirmed","Checked-In","Completed","Cancelled"];
+      var list=st.appointments.filter(function(a){return apptFilter==="All"||a.status===apptFilter;});
+      c.innerHTML='<div class="panel-box"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px"><div><h2 style="margin:0 0 10px">Booking &amp; Appointments</h2><div style="display:flex;flex-wrap:wrap;gap:6px">'+filters.map(function(f){return '<button data-f="'+f+'" class="btn btn-sm '+(f===apptFilter?'btn-primary':'btn-outline-blue')+'">'+f+'</button>';}).join("")+'</div></div><button id="expCsv" class="btn btn-outline-blue btn-sm">Export CSV</button></div><div style="display:grid;gap:10px">' +
+        (list.length ? list.map(function(a){return '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px;border-radius:14px;background:'+(a.status==="Pending"?'#fffbeb':'var(--blue-tint)')+';border:1px solid var(--blue-border);font-size:13px"><div><strong>'+a.patientName+' · '+a.mobile+' ('+a.reference+')</strong><div style="color:var(--text-body);font-size:12px">'+a.specialty+(a.service?' — '+a.service:'')+' · '+a.doctorName+' · '+a.date+' '+a.timeSlot+'</div></div><select data-aid="'+a.id+'" class="select st-sel" style="width:auto;padding:7px 12px;font-size:12px;font-weight:700">'+["Pending","Confirmed","Checked-In","Completed","Cancelled"].map(function(o){return '<option'+(o===a.status?' selected':'')+'>'+o+'</option>';}).join("")+'</select></div>';}).join("") : '<p style="text-align:center;color:var(--text-muted);padding:20px 0">No appointments in '+apptFilter+'.</p>')+'</div></div>';
+      c.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){apptFilter=b.dataset.f;render();};});
+      c.querySelectorAll(".st-sel").forEach(function(s){s.onchange=function(){var cur=window.getSadhuState();cur.appointments.forEach(function(a){if(a.id===s.dataset.aid)a.status=s.value;});window.saveSadhuState(cur);window.logSadhuActivity("Admin","Appointment -> "+s.value);render();};});
+      document.getElementById("expCsv").onclick=function(){var csv=["Ref,Patient,Mobile,Speciality,Doctor,Date,Time,Status"].concat(st.appointments.map(function(a){return '"'+a.reference+'","'+a.patientName+'","'+a.mobile+'","'+a.specialty+'","'+a.doctorName+'","'+a.date+'","'+a.timeSlot+'","'+a.status+'"';})).join("\n");var lk=document.createElement("a");lk.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));lk.download="sadhu-appointments.csv";lk.click();};
+    }
+    else if(tab==="ot"){
+      var states=["Pending","Approved","Confirmed","In progress","Completed","Rejected","Cancelled"];
+      c.innerHTML='<div class="panel-box"><h2 style="margin:0 0 14px">Private OT &amp; Physician Facility Bookings</h2><div style="display:grid;gap:12px">' +
+        ((st.otBookings||[]).length ? st.otBookings.map(function(b){
+          return '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:14px;background:var(--blue-tint);border:1px solid var(--blue-border);font-size:13px"><div><span class="pill '+(b.bookingType==="Physician Facility"?"pill-green":"")+'">'+b.bookingType+'</span> <strong style="margin-left:6px">'+b.doctorName+' ('+(b.mobile||"")+')</strong><div style="color:var(--text-body);margin-top:4px">'+b.detail+'</div><div style="font-size:12px;color:var(--text-muted)">'+b.date+' · '+b.timeSlot+' ('+(b.duration||"")+')'+(b.notes?' · Note: '+b.notes:'')+'</div></div><div style="display:flex;gap:8px;align-items:center"><select data-bid="'+b.id+'" class="select ot-sel" style="width:auto;padding:7px 12px;font-size:12px;font-weight:700">'+states.map(function(o){return '<option'+(o===b.state?' selected':'')+'>'+o+'</option>';}).join("")+'</select><button data-bdel="'+b.id+'" class="btn btn-sm btn-emergency">Delete</button></div></div>';
+        }).join("") : '<p style="color:var(--text-muted);text-align:center;padding:20px 0">No private OT or facility bookings yet.</p>')+'</div></div>';
+      c.querySelectorAll(".ot-sel").forEach(function(s){s.onchange=function(){var cur=window.getSadhuState();cur.otBookings.forEach(function(b){if(b.id===s.dataset.bid)b.state=s.value;});window.saveSadhuState(cur);window.logSadhuActivity("Admin","OT booking -> "+s.value);render();};});
+      c.querySelectorAll("[data-bdel]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.otBookings=cur.otBookings.filter(function(x){return x.id!==b.dataset.bdel;});window.saveSadhuState(cur);window.logSadhuActivity("Admin","Deleted OT booking");render();};});
+    }
+    else if(tab==="gallery"){
+      c.innerHTML='<div class="grid-2">' +
+        '<div class="panel-box"><h2 style="margin:0 0 12px">Add Gallery Photo</h2><form id="galForm" style="display:grid;gap:10px;background:var(--blue-tint);padding:16px;border-radius:14px;margin-bottom:16px"><input id="gCap" required placeholder="Caption / Title" class="input"/><input id="gUrl" placeholder="Image URL or path (optional)" class="input"/><input id="gFile" type="file" accept="image/*" class="input" style="padding:8px;background:#fff"/><button class="btn btn-primary btn-sm">+ Add Photo to Gallery</button></form><div class="grid-2">'+(st.galleryItems||[]).map(function(g){return '<div style="border:1px solid var(--blue-border);border-radius:14px;overflow:hidden;background:#fff"><img src="'+fixP(g.src)+'" style="width:100%;height:120px;object-fit:cover"/><div style="padding:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px"><strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(g.caption||"Photo")+'</strong><button data-gdel="'+g.id+'" class="btn btn-sm btn-emergency" style="padding:4px 9px;font-size:11px">✕</button></div></div>';}).join("")+'</div></div>' +
+        '<div class="panel-box"><h2 style="margin:0 0 12px">Add YouTube Video Link</h2><form id="vidForm" style="display:grid;gap:10px;background:var(--blue-tint);padding:16px;border-radius:14px;margin-bottom:16px"><input id="vTitle" required placeholder="Video title" class="input"/><input id="vUrl" required placeholder="YouTube URL or Video ID" class="input"/><button class="btn btn-primary btn-sm">+ Add Video</button></form><div style="display:grid;gap:10px">'+(st.videos||[]).map(function(v){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--blue-tint);font-size:12.5px"><div><strong>'+v.title+'</strong><div style="color:var(--text-muted);font-size:11px">ID: '+v.ytId+'</div></div><button data-vdel="'+v.id+'" class="btn btn-sm btn-emergency">Delete</button></div>';}).join("")+'</div></div>' +
+      '</div>';
+      var gData="";
+      document.getElementById("gFile").onchange=function(e){if(e.target.files[0]) readFileAsDataUrl(e.target.files[0],function(r){gData=r;});};
+      document.getElementById("galForm").onsubmit=function(e){e.preventDefault();var src=gData||document.getElementById("gUrl").value.trim();if(!src)return;var cur=window.getSadhuState();cur.galleryItems.unshift({id:"g-"+Date.now(),src:src,caption:document.getElementById("gCap").value});window.saveSadhuState(cur);window.logSadhuActivity("Developer","Added gallery photo");render();};
+      document.getElementById("vidForm").onsubmit=function(e){e.preventDefault();var cur=window.getSadhuState();cur.videos.unshift({id:"v-"+Date.now(),ytId:window.extractYtId(document.getElementById("vUrl").value),title:document.getElementById("vTitle").value});window.saveSadhuState(cur);window.logSadhuActivity("Developer","Added video link");render();};
+      c.querySelectorAll("[data-gdel]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.galleryItems=cur.galleryItems.filter(function(x){return x.id!==b.dataset.gdel;});window.saveSadhuState(cur);render();};});
+      c.querySelectorAll("[data-vdel]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.videos=cur.videos.filter(function(x){return x.id!==b.dataset.vdel;});window.saveSadhuState(cur);render();};});
+    }
+    else if(tab==="contacts"){
+      c.innerHTML='<form id="ctForm" class="panel-box" style="max-width:580px;display:grid;gap:14px"><h2 style="margin:0">Contacts &amp; Hours (Updates Entire Site)</h2><div class="form-field"><label>Landline</label><input id="ctL" value="'+st.contacts.landlineDisplay+'" class="input"/></div><div class="form-field"><label>24/7 Mobile / WhatsApp</label><input id="ctM" value="'+st.contacts.mobileDisplay+'" class="input"/></div><div class="form-field"><label>Email</label><input id="ctE" value="'+st.contacts.email+'" class="input"/></div><div class="form-field"><label>Opening Hours</label><input id="ctH" value="'+st.contacts.hours+'" class="input"/></div><div class="form-field"><label>Address</label><textarea id="ctA" rows="2" class="textarea">'+st.contacts.address+'</textarea></div><div id="ctOk" style="display:none;background:var(--blue-soft);padding:12px;border-radius:12px;font-size:13px;font-weight:700;color:var(--blue-navy)">Saved site-wide!</div><button class="btn btn-primary">Save Contacts &amp; Hours</button></form>';
+      document.getElementById("ctForm").onsubmit=function(e){e.preventDefault();var cur=window.getSadhuState();cur.contacts.landlineDisplay=document.getElementById("ctL").value;cur.contacts.mobileDisplay=document.getElementById("ctM").value;cur.contacts.whatsappNumber=document.getElementById("ctM").value.replace(/\D/g,"");cur.contacts.email=document.getElementById("ctE").value;cur.contacts.hours=document.getElementById("ctH").value;cur.contacts.address=document.getElementById("ctA").value;window.saveSadhuState(cur);window.logSadhuActivity("Admin","Updated contacts & hours");document.getElementById("ctOk").style.display="block";};
+    }
+
+    /* =================== DEVELOPER MODE =================== */
+    else if(tab==="hero"){
+      c.innerHTML='<div class="grid-2">' +
+        '<div class="panel-box"><h2 style="margin:0 0 12px">Top Hero Carousel Images</h2><div style="display:grid;gap:12px">'+(st.heroSlides||[]).map(function(sl,idx){return '<div style="border:1px solid var(--blue-border);border-radius:14px;padding:12px;background:var(--blue-tint)"><img src="'+fixP(sl.image)+'" style="width:100%;height:120px;object-fit:cover;border-radius:10px;margin-bottom:8px"/><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input type="file" accept="image/*" data-hfile="'+idx+'" class="input" style="flex:1;padding:6px;font-size:11px;background:#fff"/><button data-hdel="'+idx+'" class="btn btn-sm btn-emergency">Delete</button></div></div>';}).join("")+'<form id="addHeroF" style="display:grid;gap:8px;margin-top:8px"><input id="nhUrl" placeholder="Or add new hero image URL / path" class="input"/><input id="nhFile" type="file" accept="image/*" class="input" style="padding:7px;background:#fff"/><button class="btn btn-primary btn-sm">+ Add Hero Slide</button></form></div></div>' +
+        '<div class="panel-box"><h2 style="margin:0 0 12px">Home 2nd Carousel (Infrastructure)</h2><div style="display:grid;gap:12px">'+(st.infraSlides||[]).map(function(sl,idx){return '<div style="border:1px solid var(--blue-border);border-radius:14px;padding:12px;background:var(--blue-tint)"><img src="'+fixP(sl.image)+'" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:8px"/><strong style="font-size:13px">'+sl.title+'</strong><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><input type="file" accept="image/*" data-ifile="'+idx+'" class="input" style="flex:1;padding:6px;font-size:11px;background:#fff"/><button data-idel="'+idx+'" class="btn btn-sm btn-emergency">Delete</button></div></div>';}).join("")+'</div></div>' +
+      '</div>';
+      c.querySelectorAll("[data-hfile]").forEach(function(inp){inp.onchange=function(e){if(!e.target.files[0])return;readFileAsDataUrl(e.target.files[0],function(d){var cur=window.getSadhuState();cur.heroSlides[Number(inp.dataset.hfile)].image=d;window.saveSadhuState(cur);window.logSadhuActivity("Developer","Replaced hero image");render();});};});
+      c.querySelectorAll("[data-hdel]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.heroSlides.splice(Number(b.dataset.hdel),1);window.saveSadhuState(cur);render();};});
+      var nhData=""; document.getElementById("nhFile").onchange=function(e){if(e.target.files[0])readFileAsDataUrl(e.target.files[0],function(r){nhData=r;});};
+      document.getElementById("addHeroF").onsubmit=function(e){e.preventDefault();var src=nhData||document.getElementById("nhUrl").value.trim();if(!src)return;var cur=window.getSadhuState();cur.heroSlides.push({id:"h-"+Date.now(),image:src,alt:"Sadhu Hospital"});window.saveSadhuState(cur);render();};
+      c.querySelectorAll("[data-ifile]").forEach(function(inp){inp.onchange=function(e){if(!e.target.files[0])return;readFileAsDataUrl(e.target.files[0],function(d){var cur=window.getSadhuState();cur.infraSlides[Number(inp.dataset.ifile)].image=d;window.saveSadhuState(cur);window.logSadhuActivity("Developer","Replaced infrastructure carousel image");render();});};});
+      c.querySelectorAll("[data-idel]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.infraSlides.splice(Number(b.dataset.idel),1);window.saveSadhuState(cur);render();};});
+    }
+    else if(tab==="doctors"){
+      var allDays = ["Mon","Tue","Wed","Thu","Fri","Sat"];
+      var deptSuggestions = st.specialties.filter(function(s){return !s.isSub;}).map(function(s){return s.name;});
+      ["Anaesthesia & Critical Care","Geriatric Care","Neuro & Post-Op Rehabilitation"].forEach(function(x){ if(deptSuggestions.indexOf(x)<0) deptSuggestions.push(x); });
+      var docTags = [];
+      c.innerHTML='<div class="panel-box">' +
+        '<div class="dev-section-head"><h2 style="margin:0" id="dfTitle">Add / Edit Doctor</h2><a href="'+PREFIX+'doctors.html" target="_blank" class="btn btn-outline-blue btn-sm">Preview Doctors →</a></div>' +
+        '<form id="dForm" style="display:grid;gap:12px;background:var(--blue-tint);padding:18px;border-radius:16px;margin-bottom:22px;border:1px solid var(--blue-border)">' +
+          '<input type="hidden" id="edDocId"/>' +
+          '<div class="grid-3"><input id="ndN" required placeholder="Doctor Name *" class="input"/><input id="ndQ" required placeholder="Qualification *" class="input"/><input id="ndS" required placeholder="Primary Speciality *" class="input"/></div>' +
+          '<div class="grid-3"><input id="ndR" placeholder="Role / Designation" class="input"/><input id="ndReg" placeholder="Registration No. (TSMC / IAP)" class="input"/><input id="ndT" placeholder="Timings (e.g. 9:30 AM – 5:00 PM)" class="input"/></div>' +
+          '<div class="form-field"><label>Doctor Description / Bio</label><textarea id="ndBio" rows="3" placeholder="Short clinical bio, experience, areas of focus, languages..." class="textarea"></textarea></div>' +
+          '<div class="form-field"><label>Department / Speciality Tags (tap to toggle or add custom)</label>' +
+            '<div id="ndTagPicker" class="doc-tag-picker"></div>' +
+            '<div id="ndActiveTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>' +
+            '<div style="display:flex;gap:8px;margin-top:8px"><input id="ndCustomTag" placeholder="Add custom tag (e.g. Cataract, Laparoscopy)" class="input" style="padding:8px 12px;font-size:12.5px"/><button type="button" id="ndAddTagBtn" class="btn btn-sm btn-outline-blue">+ Add Tag</button></div>' +
+          '</div>' +
+          '<div class="form-field"><label>Available Days</label><div class="days-picker">'+allDays.map(function(dy){ return '<label><input type="checkbox" class="ndDayChk" value="'+dy+'" checked/> '+dy+'</label>'; }).join("")+'</div></div>' +
+          '<div class="grid-2"><input id="ndI" placeholder="Image path or URL (optional)" class="input"/><div style="display:flex;gap:10px;align-items:center"><input id="ndF" type="file" accept="image/*" class="input" style="flex:1;padding:7px;background:#fff"/><img id="ndPrev" src="'+fixP("images/team2.jpeg")+'" style="width:54px;height:54px;border-radius:12px;object-fit:cover;object-position:top;border:1px solid var(--blue-border)"/></div></div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="submit" class="btn btn-primary btn-sm" id="dSave">+ Save Doctor</button><button type="button" class="btn btn-outline-blue btn-sm" id="dCancel" style="display:none">Cancel Edit</button></div>' +
+        '</form>' +
+        '<div class="grid-3">'+st.doctors.map(function(d){
+          var tg=(d.tags||[]);
+          return '<div style="border:1.5px solid var(--blue-border);border-radius:16px;padding:14px;background:#fff;font-size:12.5px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">' +
+            '<div><div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><img src="'+fixP(d.image)+'" style="width:52px;height:52px;border-radius:12px;object-fit:cover;object-position:top"/><div><strong>'+window.escHtml(d.name)+'</strong><div style="color:var(--blue-primary);font-size:11px;font-weight:700">'+window.escHtml(d.specialty)+'</div></div></div>' +
+            (d.bio?'<p class="doc-bio-preview" style="margin:0 0 8px">'+window.escHtml(d.bio)+'</p>':'<p style="font-size:11.5px;color:var(--text-muted);margin:0 0 8px">No description added yet.</p>') +
+            '<div class="doc-tags-row" style="margin-top:0">'+tg.map(function(t){return '<span class="doc-tag">'+window.escHtml(t)+'</span>';}).join("")+'</div></div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--blue-border)"><button data-ded="'+d.id+'" class="btn btn-sm btn-primary">Edit / Photo</button><button data-dtg="'+d.id+'" class="btn btn-sm btn-outline-blue">'+(d.active?'Hide':'Show')+'</button><button data-ddl="'+d.id+'" class="btn btn-sm btn-emergency">Delete</button></div></div>';
+        }).join("")+'</div></div>';
+
+      function drawDocTags(){
+        document.getElementById("ndTagPicker").innerHTML = deptSuggestions.map(function(tg){
+          var sel = docTags.indexOf(tg) >= 0;
+          return '<button type="button" data-ptg="'+window.escHtml(tg)+'" class="doc-picker-chip '+(sel?'selected':'')+'">'+(sel?'✓ ':'+ ')+window.escHtml(tg)+'</button>';
+        }).join("");
+        document.getElementById("ndTagPicker").querySelectorAll("[data-ptg]").forEach(function(b){
+          b.onclick=function(){ var v=b.dataset.ptg, i=docTags.indexOf(v); if(i>=0) docTags.splice(i,1); else docTags.push(v); drawDocTags(); };
+        });
+        document.getElementById("ndActiveTags").innerHTML = docTags.length ? docTags.map(function(tg,i){
+          return '<span class="subspec-chip">'+window.escHtml(tg)+'<button type="button" data-rmtg="'+i+'">×</button></span>';
+        }).join("") : '<span style="font-size:11.5px;color:var(--text-muted)">No department tags selected yet.</span>';
+        document.getElementById("ndActiveTags").querySelectorAll("[data-rmtg]").forEach(function(b){
+          b.onclick=function(){ docTags.splice(Number(b.dataset.rmtg),1); drawDocTags(); };
+        });
+      }
+      drawDocTags();
+
+      document.getElementById("ndAddTagBtn").onclick=function(){
+        var inp=document.getElementById("ndCustomTag"), v=inp.value.trim();
+        if(!v) return;
+        if(docTags.indexOf(v)<0) docTags.push(v);
+        inp.value=""; drawDocTags();
+      };
+      var upImg=""; document.getElementById("ndF").onchange=function(e){if(e.target.files[0])readFileAsDataUrl(e.target.files[0],function(r){upImg=r;document.getElementById("ndPrev").src=r;});};
+      document.getElementById("dCancel").onclick=function(){ render(); };
+      document.getElementById("dForm").onsubmit=function(e){
+        e.preventDefault();
+        var cur=window.getSadhuState(), id=document.getElementById("edDocId").value, img=upImg||document.getElementById("ndI").value.trim()||"images/team2.jpeg";
+        var selDays=[]; c.querySelectorAll(".ndDayChk").forEach(function(ch){ if(ch.checked) selDays.push(ch.value); });
+        if(!selDays.length) selDays=["Mon","Tue","Wed","Thu","Fri","Sat"];
+        var finalTags = docTags.slice();
+        var prim = document.getElementById("ndS").value.trim();
+        if(!finalTags.length && prim) finalTags.push(prim);
+        if(id){
+          cur.doctors.forEach(function(d){
+            if(d.id===id){
+              d.name=document.getElementById("ndN").value;
+              d.qualification=document.getElementById("ndQ").value;
+              d.specialty=prim;
+              d.role=document.getElementById("ndR").value||d.role;
+              d.reg=document.getElementById("ndReg").value||d.reg;
+              d.timings=document.getElementById("ndT").value||d.timings;
+              d.bio=document.getElementById("ndBio").value.trim();
+              d.tags=finalTags;
+              d.days=selDays;
+              if(upImg||document.getElementById("ndI").value.trim()) d.image=img;
+            }
+          });
+        } else {
+          cur.doctors.unshift({id:"doc-"+Date.now(),name:document.getElementById("ndN").value,qualification:document.getElementById("ndQ").value,specialty:prim,role:document.getElementById("ndR").value||"Consultant",reg:document.getElementById("ndReg").value||"TSMC / Pending",timings:document.getElementById("ndT").value||"10:00 AM – 2:00 PM",bio:document.getElementById("ndBio").value.trim(),tags:finalTags,days:selDays,image:img,active:true});
+        }
+        window.saveSadhuState(cur); window.logSadhuActivity("Developer","Saved doctor "+document.getElementById("ndN").value); render();
+      };
+      c.querySelectorAll("[data-ded]").forEach(function(b){b.onclick=function(){
+        var d=window.getSadhuState().doctors.find(function(x){return x.id===b.dataset.ded;});
+        document.getElementById("dfTitle").textContent="Editing: "+d.name;
+        document.getElementById("edDocId").value=d.id;
+        document.getElementById("ndN").value=d.name||"";
+        document.getElementById("ndQ").value=d.qualification||"";
+        document.getElementById("ndS").value=d.specialty||"";
+        document.getElementById("ndR").value=d.role||"";
+        document.getElementById("ndReg").value=d.reg||"";
+        document.getElementById("ndT").value=d.timings||"";
+        document.getElementById("ndBio").value=d.bio||"";
+        document.getElementById("ndI").value=(d.image && d.image.indexOf("data:")!==0)?d.image:"";
+        document.getElementById("ndPrev").src=fixP(d.image);
+        docTags=(d.tags||[]).slice(); drawDocTags();
+        c.querySelectorAll(".ndDayChk").forEach(function(ch){ ch.checked=(d.days||[]).indexOf(ch.value)>=0; });
+        document.getElementById("dSave").textContent="Save Changes";
+        document.getElementById("dCancel").style.display="inline-flex";
+        document.getElementById("dForm").scrollIntoView({behavior:"smooth"});
+      };});
+      c.querySelectorAll("[data-dtg]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.doctors.forEach(function(d){if(d.id===b.dataset.dtg)d.active=!d.active;});window.saveSadhuState(cur);render();};});
+      c.querySelectorAll("[data-ddl]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.doctors=cur.doctors.filter(function(d){return d.id!==b.dataset.ddl;});window.saveSadhuState(cur);render();};});
+    }
+    else if(tab==="specialties"){
+      var mainSpecs = st.specialties.filter(function(s){ return !s.isSub; });
+      function specCardHtml(s, isChild){
+        var procs = (s.procedures||[]).map(function(p,pi){
+          return '<span class="subspec-chip">'+window.escHtml(p)+'<button type="button" title="Remove" data-rmsp="'+s.slug+'" data-rmpi="'+pi+'">×</button></span>';
+        }).join("");
+        var subListHtml = "";
+        if(!isChild){
+          var kids = st.specialties.filter(function(x){ return x.isSub && x.parentSlug===s.slug; });
+          if(kids.length){
+            subListHtml = '<div class="sub-tree-wrap"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--blue-primary);letter-spacing:0.06em">Sub-Specialities under '+window.escHtml(s.name)+' ('+kids.length+')</div>' + kids.map(function(k){ return specCardHtml(k, true); }).join("") + '</div>';
+          }
+        }
+        var cls = isChild ? 'sub-tree-card' : 'panel-box';
+        var sty = isChild ? '' : 'padding:18px;border:1.5px solid var(--blue-border);box-shadow:none';
+        return '<div class="'+cls+'" style="'+sty+'">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px">' +
+            '<div style="display:flex;gap:12px;align-items:center"><img src="'+fixP(s.image)+'" style="width:68px;height:52px;border-radius:10px;object-fit:cover"/><div><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:3px"><span class="'+(isChild?'cat-pill-sub':'cat-pill-main')+'">'+(isChild?'SUB':'MAIN')+'</span><strong>'+window.escHtml(s.fullTitle||s.name)+'</strong></div><div style="font-size:12px;color:var(--blue-primary);font-weight:700">'+window.escHtml(s.otLevel||"")+' · '+(s.procedures||[]).length+' procedures'+(s.visible===false?' · HIDDEN':'')+'</div></div></div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" data-sed="'+s.slug+'" class="btn btn-sm btn-primary">Edit / Photo</button><button type="button" data-stg="'+s.slug+'" class="btn btn-sm btn-outline-blue">'+(s.visible===false?'Show':'Hide')+'</button><button type="button" data-sdl="'+s.slug+'" class="btn btn-sm btn-emergency">Delete</button></div>' +
+          '</div>' +
+          (s.shortDesc?'<p style="font-size:12.5px;color:var(--text-body);margin:10px 0 0">'+window.escHtml(s.shortDesc)+'</p>':'') +
+          '<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px">'+procs+'</div>' +
+          '<div style="display:flex;gap:8px;margin-top:10px"><input id="addSub_'+s.slug+'" placeholder="Add procedure / item inside '+window.escHtml(s.name)+'" class="input" style="padding:8px 12px;font-size:12.5px"/><button type="button" data-addsub="'+s.slug+'" class="btn btn-sm btn-outline-blue">+ Add</button></div>' +
+          subListHtml +
+        '</div>';
+      }
+      var orphanSubs = st.specialties.filter(function(s){ return s.isSub && !mainSpecs.some(function(m){ return m.slug===s.parentSlug; }); });
+      c.innerHTML='<div class="panel-box">' +
+        '<div class="dev-section-head"><h2 style="margin:0" id="sfTitle">Manage Specialities &amp; Sub-Specialities</h2><a href="'+PREFIX+'specialties.html" target="_blank" class="btn btn-outline-blue btn-sm">Preview Specialities →</a></div>' +
+        '<form id="sForm" style="display:grid;gap:12px;background:var(--blue-tint);padding:18px;border-radius:16px;margin-bottom:22px;border:1px solid var(--blue-border)">' +
+          '<input type="hidden" id="edSpSlug"/>' +
+          '<div class="grid-2">' +
+            '<div class="form-field"><label>Category Type *</label><select id="spType" class="select"><option value="main">Main Speciality (shows on Home &amp; Specialities)</option><option value="sub">Sub-Speciality / Sub-Category (nested under Main)</option></select></div>' +
+            '<div class="form-field" id="spParentWrap" style="display:none"><label>Belongs Under Main Speciality *</label><select id="spParent" class="select">'+mainSpecs.map(function(m){return '<option value="'+m.slug+'">'+window.escHtml(m.name)+'</option>';}).join("")+'</select></div>' +
+          '</div>' +
+          '<div class="grid-3"><input id="spN" required placeholder="Speciality / Sub-Category Name *" class="input"/><input id="spL" placeholder="OT Level (e.g. Day-Care OT)" class="input"/><input id="spI" placeholder="Image path or URL" class="input"/></div>' +
+          '<textarea id="spD" rows="2" placeholder="Description *" class="textarea"></textarea>' +
+          '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><input id="spF" type="file" accept="image/*" class="input" style="flex:1;padding:7px;background:#fff"/><img id="spPrev" src="'+fixP("images/service5.jpg")+'" style="width:68px;height:48px;border-radius:10px;object-fit:cover"/><button type="submit" class="btn btn-primary btn-sm" id="sSave">+ Save Speciality</button><button type="button" class="btn btn-outline-blue btn-sm" id="sCancel" style="display:none">Cancel Edit</button></div>' +
+        '</form>' +
+        '<div style="display:grid;gap:16px">' + mainSpecs.map(function(m){ return specCardHtml(m, false); }).join("") + (orphanSubs.length?'<div style="margin-top:10px"><strong>Unassigned Sub-Specialities</strong><div style="display:grid;gap:10px;margin-top:8px">'+orphanSubs.map(function(o){return specCardHtml(o, true);}).join("")+'</div></div>':'') + '</div></div>';
+
+      var spType=document.getElementById("spType"), spParentWrap=document.getElementById("spParentWrap");
+      function syncSpType(){ spParentWrap.style.display = spType.value==="sub" ? "grid" : "none"; }
+      spType.onchange=syncSpType; syncSpType();
+      var upSp=""; document.getElementById("spF").onchange=function(e){if(e.target.files[0])readFileAsDataUrl(e.target.files[0],function(r){upSp=r;document.getElementById("spPrev").src=r;});};
+      document.getElementById("sCancel").onclick=function(){ render(); };
+      document.getElementById("sForm").onsubmit=function(e){
+        e.preventDefault();
+        var cur=window.getSadhuState(), sl=document.getElementById("edSpSlug").value, isSub=spType.value==="sub", parentSlug=isSub?document.getElementById("spParent").value:"", img=upSp||document.getElementById("spI").value.trim()||"images/service5.jpg";
+        if(sl){
+          cur.specialties.forEach(function(s){
+            if(s.slug===sl){
+              s.name=document.getElementById("spN").value;
+              s.fullTitle=s.name;
+              s.isSub=isSub;
+              s.parentSlug=parentSlug===s.slug?"":parentSlug;
+              s.otLevel=document.getElementById("spL").value||s.otLevel;
+              s.shortDesc=document.getElementById("spD").value||s.shortDesc;
+              if(upSp||document.getElementById("spI").value.trim()) s.image=img;
+            }
+          });
+        } else {
+          var nm=document.getElementById("spN").value.trim();
+          var newSlug=nm.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString().slice(-3);
+          cur.specialties.push({slug:newSlug,name:nm,fullTitle:nm,category:"surgical",isSub:isSub,parentSlug:parentSlug,otLevel:document.getElementById("spL").value||"Day-Care OT",shortDesc:document.getElementById("spD").value||"Clinical department.",image:img,visible:true,procedures:["Consultation & Assessment"]});
+        }
+        window.saveSadhuState(cur); window.logSadhuActivity("Developer",(isSub?"Saved sub-speciality ":"Saved main speciality ")+document.getElementById("spN").value); render();
+      };
+      c.querySelectorAll("[data-sed]").forEach(function(b){b.onclick=function(){
+        var s=window.getSadhuState().specialties.find(function(x){return x.slug===b.dataset.sed;});
+        document.getElementById("sfTitle").textContent="Editing: "+(s.fullTitle||s.name);
+        document.getElementById("edSpSlug").value=s.slug;
+        spType.value=s.isSub?"sub":"main"; syncSpType();
+        if(s.parentSlug) document.getElementById("spParent").value=s.parentSlug;
+        document.getElementById("spN").value=s.fullTitle||s.name;
+        document.getElementById("spL").value=s.otLevel||"";
+        document.getElementById("spD").value=s.shortDesc||"";
+        document.getElementById("spI").value=(s.image && s.image.indexOf("data:")!==0)?s.image:"";
+        document.getElementById("spPrev").src=fixP(s.image);
+        document.getElementById("sSave").textContent="Save Changes";
+        document.getElementById("sCancel").style.display="inline-flex";
+        document.getElementById("sForm").scrollIntoView({behavior:"smooth"});
+      };});
+      c.querySelectorAll("[data-stg]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.specialties.forEach(function(s){if(s.slug===b.dataset.stg)s.visible=(s.visible===false);});window.saveSadhuState(cur);render();};});
+      c.querySelectorAll("[data-sdl]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.specialties=cur.specialties.filter(function(s){return s.slug!==b.dataset.sdl;});window.saveSadhuState(cur);window.logSadhuActivity("Developer","Deleted speciality "+b.dataset.sdl);render();};});
+      c.querySelectorAll("[data-addsub]").forEach(function(b){b.onclick=function(){var inp=document.getElementById("addSub_"+b.dataset.addsub),val=inp.value.trim();if(!val)return;var cur=window.getSadhuState();cur.specialties.forEach(function(s){if(s.slug===b.dataset.addsub){s.procedures=s.procedures||[];s.procedures.push(val);}});window.saveSadhuState(cur);window.logSadhuActivity("Developer","Added procedure: "+val);render();};});
+      c.querySelectorAll("[data-rmsp]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.specialties.forEach(function(s){if(s.slug===b.dataset.rmsp)s.procedures.splice(Number(b.dataset.rmpi),1);});window.saveSadhuState(cur);render();};});
+    }
+    else if(tab==="facilities"){
+      var mainFacs = (st.facilities||[]).filter(function(f){ return !f.isSub; });
+      function facCardHtml(f, isChild){
+        var chips = (f.subItems||[]).map(function(it,ii){
+          return '<span class="subspec-chip">'+window.escHtml(it)+'<button type="button" title="Remove" data-rmfi="'+f.id+'" data-rmii="'+ii+'">×</button></span>';
+        }).join("");
+        var subListHtml = "";
+        if(!isChild){
+          var kids = (st.facilities||[]).filter(function(x){ return x.isSub && x.parentId===f.id; });
+          if(kids.length){
+            subListHtml = '<div class="sub-tree-wrap"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--blue-primary);letter-spacing:0.06em">Sub-Facilities / Units under '+window.escHtml(f.title)+' ('+kids.length+')</div>' + kids.map(function(k){ return facCardHtml(k, true); }).join("") + '</div>';
+          }
+        }
+        var cls = isChild ? 'sub-tree-card' : 'panel-box';
+        var sty = isChild ? '' : 'padding:18px;border:1.5px solid var(--blue-border);box-shadow:none';
+        return '<div class="'+cls+'" style="'+sty+'">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px">' +
+            '<div style="display:flex;gap:12px;align-items:center"><img src="'+fixP(f.image)+'" style="width:68px;height:52px;border-radius:10px;object-fit:cover"/><div><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:3px"><span class="'+(isChild?'cat-pill-sub':'cat-pill-main')+'">'+(isChild?'SUB':'MAIN')+'</span><strong>'+window.escHtml(f.title)+'</strong></div><div style="font-size:12px;color:var(--blue-primary);font-weight:700">'+window.escHtml(f.subtitle||"Hospital Facility")+' · '+(f.subItems||[]).length+' features'+(f.visible===false?' · HIDDEN':'')+'</div></div></div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" data-fed="'+f.id+'" class="btn btn-sm btn-primary">Edit / Photo</button><button type="button" data-ftg="'+f.id+'" class="btn btn-sm btn-outline-blue">'+(f.visible===false?'Show':'Hide')+'</button><button type="button" data-fdl="'+f.id+'" class="btn btn-sm btn-emergency">Delete</button></div>' +
+          '</div>' +
+          (f.desc?'<p style="font-size:12.5px;color:var(--text-body);margin:10px 0 0">'+window.escHtml(f.desc)+'</p>':'') +
+          '<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px">'+chips+'</div>' +
+          '<div style="display:flex;gap:8px;margin-top:10px"><input id="addFItem_'+f.id+'" placeholder="Add feature / equipment inside '+window.escHtml(f.title)+'" class="input" style="padding:8px 12px;font-size:12.5px"/><button type="button" data-addfi="'+f.id+'" class="btn btn-sm btn-outline-blue">+ Add</button></div>' +
+          subListHtml +
+        '</div>';
+      }
+      var orphanFacs = (st.facilities||[]).filter(function(f){ return f.isSub && !mainFacs.some(function(m){ return m.id===f.parentId; }); });
+      c.innerHTML='<div class="panel-box">' +
+        '<div class="dev-section-head"><h2 style="margin:0" id="facTitle">Manage Facilities &amp; Sub-Units</h2><a href="'+PREFIX+'facilities.html" target="_blank" class="btn btn-outline-blue btn-sm">Preview Facilities →</a></div>' +
+        '<form id="facForm" style="display:grid;gap:12px;background:var(--blue-tint);padding:18px;border-radius:16px;margin-bottom:22px;border:1px solid var(--blue-border)">' +
+          '<input type="hidden" id="edFacId"/>' +
+          '<div class="grid-2">' +
+            '<div class="form-field"><label>Facility Type *</label><select id="fcType" class="select"><option value="main">Main Facility (top-level showcase)</option><option value="sub">Sub-Facility / Unit (nested under Main Facility)</option></select></div>' +
+            '<div class="form-field" id="fcParentWrap" style="display:none"><label>Belongs Under Main Facility *</label><select id="fcParent" class="select">'+mainFacs.map(function(m){return '<option value="'+m.id+'">'+window.escHtml(m.title)+'</option>';}).join("")+'</select></div>' +
+          '</div>' +
+          '<div class="grid-3"><input id="fcT" required placeholder="Facility Title *" class="input"/><input id="fcS" placeholder="Subtitle / Badge" class="input"/><input id="fcI" placeholder="Image path or URL" class="input"/></div>' +
+          '<textarea id="fcD" rows="2" placeholder="Full Description *" class="textarea"></textarea>' +
+          '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><input id="fcF" type="file" accept="image/*" class="input" style="flex:1;padding:7px;background:#fff"/><img id="fcPrev" src="'+fixP("images/service5.jpg")+'" style="width:68px;height:48px;border-radius:10px;object-fit:cover"/><button type="submit" class="btn btn-primary btn-sm" id="fcSave">+ Save Facility</button><button type="button" class="btn btn-outline-blue btn-sm" id="fcCancel" style="display:none">Cancel Edit</button></div>' +
+        '</form>' +
+        '<div style="display:grid;gap:16px">' + mainFacs.map(function(m){ return facCardHtml(m, false); }).join("") + (orphanFacs.length?'<div style="margin-top:10px"><strong>Unassigned Sub-Facilities</strong><div style="display:grid;gap:10px;margin-top:8px">'+orphanFacs.map(function(o){return facCardHtml(o, true);}).join("")+'</div></div>':'') + '</div></div>';
+
+      var fcType=document.getElementById("fcType"), fcParentWrap=document.getElementById("fcParentWrap");
+      function syncFcType(){ fcParentWrap.style.display = fcType.value==="sub" ? "grid" : "none"; }
+      fcType.onchange=syncFcType; syncFcType();
+      var upFc=""; document.getElementById("fcF").onchange=function(e){if(e.target.files[0])readFileAsDataUrl(e.target.files[0],function(r){upFc=r;document.getElementById("fcPrev").src=r;});};
+      document.getElementById("fcCancel").onclick=function(){ render(); };
+      document.getElementById("facForm").onsubmit=function(e){
+        e.preventDefault();
+        var cur=window.getSadhuState(), id=document.getElementById("edFacId").value, isSub=fcType.value==="sub", parentId=isSub?document.getElementById("fcParent").value:"", img=upFc||document.getElementById("fcI").value.trim()||"images/service5.jpg";
+        if(id){
+          cur.facilities.forEach(function(f){
+            if(f.id===id){
+              f.title=document.getElementById("fcT").value;
+              f.subtitle=document.getElementById("fcS").value||f.subtitle;
+              f.desc=document.getElementById("fcD").value;
+              f.isSub=isSub;
+              f.parentId=parentId===f.id?"":parentId;
+              if(upFc||document.getElementById("fcI").value.trim()) f.image=img;
+            }
+          });
+        } else {
+          cur.facilities.push({id:"fac-"+Date.now(),title:document.getElementById("fcT").value,subtitle:document.getElementById("fcS").value||"Hospital Facility",desc:document.getElementById("fcD").value,image:img,isSub:isSub,parentId:parentId,visible:true,subItems:[]});
+        }
+        window.saveSadhuState(cur); window.logSadhuActivity("Developer","Saved facility "+document.getElementById("fcT").value); render();
+      };
+      c.querySelectorAll("[data-fed]").forEach(function(b){b.onclick=function(){
+        var f=window.getSadhuState().facilities.find(function(x){return x.id===b.dataset.fed;});
+        document.getElementById("facTitle").textContent="Editing: "+f.title;
+        document.getElementById("edFacId").value=f.id;
+        fcType.value=f.isSub?"sub":"main"; syncFcType();
+        if(f.parentId) document.getElementById("fcParent").value=f.parentId;
+        document.getElementById("fcT").value=f.title||"";
+        document.getElementById("fcS").value=f.subtitle||"";
+        document.getElementById("fcD").value=f.desc||"";
+        document.getElementById("fcI").value=(f.image && f.image.indexOf("data:")!==0)?f.image:"";
+        document.getElementById("fcPrev").src=fixP(f.image);
+        document.getElementById("fcSave").textContent="Save Changes";
+        document.getElementById("fcCancel").style.display="inline-flex";
+        document.getElementById("facForm").scrollIntoView({behavior:"smooth"});
+      };});
+      c.querySelectorAll("[data-ftg]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.facilities.forEach(function(f){if(f.id===b.dataset.ftg)f.visible=(f.visible===false);});window.saveSadhuState(cur);render();};});
+      c.querySelectorAll("[data-fdl]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.facilities=cur.facilities.filter(function(f){return f.id!==b.dataset.fdl;});window.saveSadhuState(cur);render();};});
+      c.querySelectorAll("[data-addfi]").forEach(function(b){b.onclick=function(){var inp=document.getElementById("addFItem_"+b.dataset.addfi),val=inp.value.trim();if(!val)return;var cur=window.getSadhuState();cur.facilities.forEach(function(f){if(f.id===b.dataset.addfi){f.subItems=f.subItems||[];f.subItems.push(val);}});window.saveSadhuState(cur);window.logSadhuActivity("Developer","Added facility feature: "+val);render();};});
+      c.querySelectorAll("[data-rmfi]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.facilities.forEach(function(f){if(f.id===b.dataset.rmfi)f.subItems.splice(Number(b.dataset.rmii),1);});window.saveSadhuState(cur);render();};});
+    }
+    else if(tab==="faqs"){
+      c.innerHTML='<div class="grid-2"><form id="fqForm" class="panel-box" style="display:grid;gap:12px;align-content:start"><h2 style="margin:0" id="fqHead">Add / Edit FAQ</h2><input type="hidden" id="edFqId"/><div class="form-field"><label>Question *</label><input id="fqQ" required class="input" placeholder="Enter question"/></div><div class="form-field"><label>Answer *</label><textarea id="fqA" required rows="4" class="textarea" placeholder="Enter clear answer"></textarea></div><button class="btn btn-primary" id="fqBtn">+ Save FAQ</button></form><div class="panel-box"><h2 style="margin:0 0 14px">Manage FAQs</h2><div style="display:grid;gap:10px">'+st.faqs.map(function(f){return '<div style="padding:14px;border-radius:14px;background:var(--blue-tint);border:1px solid var(--blue-border);font-size:13px"><strong>'+f.q+'</strong><p style="margin:6px 0 10px;color:var(--text-body)">'+f.a+'</p><div style="display:flex;gap:6px"><button data-fqed="'+f.id+'" class="btn btn-sm btn-primary">Edit</button><button data-fqdl="'+f.id+'" class="btn btn-sm btn-emergency">Delete</button></div></div>';}).join("")+'</div></div></div>';
+      document.getElementById("fqForm").onsubmit=function(e){e.preventDefault();var cur=window.getSadhuState(),id=document.getElementById("edFqId").value;if(id){cur.faqs.forEach(function(f){if(f.id===id){f.q=document.getElementById("fqQ").value;f.a=document.getElementById("fqA").value;}});}else{cur.faqs.push({id:"fq-"+Date.now(),q:document.getElementById("fqQ").value,a:document.getElementById("fqA").value});}window.saveSadhuState(cur);window.logSadhuActivity("Developer","Saved FAQ");render();};
+      c.querySelectorAll("[data-fqed]").forEach(function(b){b.onclick=function(){var f=window.getSadhuState().faqs.find(function(x){return x.id===b.dataset.fqed;});document.getElementById("edFqId").value=f.id;document.getElementById("fqQ").value=f.q;document.getElementById("fqA").value=f.a;document.getElementById("fqHead").textContent="Edit FAQ";document.getElementById("fqBtn").textContent="Save Changes";};});
+      c.querySelectorAll("[data-fqdl]").forEach(function(b){b.onclick=function(){var cur=window.getSadhuState();cur.faqs=cur.faqs.filter(function(f){return f.id!==b.dataset.fqdl;});window.saveSadhuState(cur);render();};});
+    }
+    else if(tab==="blogs"){
+      /* WORDPRESS-STYLE VISUAL DRAG-AND-DROP BLOG BLOCK EDITOR */
+      if(!window.__editBlogBlocks) window.__editBlogBlocks = [{id:"nb-1",type:"paragraph",text:""}];
+      var dragIdx = -1;
+      c.innerHTML='<div class="panel-box" style="margin-bottom:22px"><div class="dev-section-head"><h2 style="margin:0" id="blFormHead">WordPress-Style Blog Editor</h2><a href="'+PREFIX+'blog.html" target="_blank" class="btn btn-outline-blue btn-sm">Preview Blogs →</a></div><input type="hidden" id="edBlId"/>' +
+        '<div class="grid-3" style="margin-bottom:12px"><input id="blTitle" placeholder="Article Title *" class="input"/><input id="blCat" value="Patient Guide" placeholder="Category" class="input"/><input id="blRev" value="Dr. Nikhil S, MPT Neuro" placeholder="Reviewing Doctor" class="input"/></div>' +
+        '<div class="grid-2" style="margin-bottom:12px"><input id="blExc" placeholder="Short Summary / Excerpt" class="input"/><div style="display:flex;gap:8px"><input id="blCovUrl" placeholder="Cover Image URL / path" class="input"/><input id="blCovFile" type="file" accept="image/*" class="input" style="max-width:190px;padding:6px;background:#fff"/></div></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding:10px;background:var(--blue-soft);border-radius:12px">' +
+          '<button type="button" data-addbl="heading" class="btn btn-sm btn-outline-blue">+ Heading</button>' +
+          '<button type="button" data-addbl="paragraph" class="btn btn-sm btn-outline-blue">+ Paragraph</button>' +
+          '<button type="button" data-addbl="image" class="btn btn-sm btn-outline-blue">+ Image (L/C/R)</button>' +
+          '<button type="button" data-addbl="link" class="btn btn-sm btn-outline-blue">+ Link / Button</button>' +
+          '<button type="button" data-addbl="quote" class="btn btn-sm btn-outline-blue">+ Quote</button>' +
+        '</div>' +
+        '<div id="wpBlocksArea"></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><button type="button" id="blSavePub" class="btn btn-primary">Publish Post Live →</button><button type="button" id="blReset" class="btn btn-outline-blue">Clear Editor</button></div>' +
+      '</div>' +
+      '<div class="panel-box"><h2 style="margin:0 0 14px">All Blog Posts</h2><div style="display:grid;gap:10px">'+st.blogs.map(function(b){return '<div style="padding:14px;border-radius:14px;background:var(--blue-tint);border:1px solid var(--blue-border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px"><div><strong>'+window.escHtml(b.title)+'</strong><div style="font-size:12px;color:var(--text-muted)">'+window.escHtml(b.category)+' · '+b.status+' · '+(b.blocks||[]).length+' blocks</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><a href="'+PREFIX+'blog-post.html?id='+encodeURIComponent(b.id)+'" target="_blank" class="btn btn-sm btn-outline-blue">Open Full Page ↗</a><button data-bled="'+b.id+'" class="btn btn-sm btn-primary">Edit Blocks</button><button data-blst="'+b.id+'" class="btn btn-sm btn-outline-blue">'+(b.status==="Published"?"Archive":"Publish")+'</button><button data-bldl="'+b.id+'" class="btn btn-sm btn-emergency">Delete</button></div></div>';}).join("")+'</div></div>';
+
+      var covData=""; document.getElementById("blCovFile").onchange=function(e){if(e.target.files[0])readFileAsDataUrl(e.target.files[0],function(r){covData=r;});};
+
+      function drawBlocks(){
+        var area=document.getElementById("wpBlocksArea");
+        area.innerHTML=window.__editBlogBlocks.map(function(bl,i){
+          var inner="";
+          if(bl.type==="heading") inner='<input data-bi="'+i+'" data-bk="text" value="'+(bl.text||"").replace(/"/g,"&quot;")+'" placeholder="Section heading..." class="input" style="font-weight:800"/>';
+          if(bl.type==="paragraph") inner='<textarea data-bi="'+i+'" data-bk="text" rows="3" placeholder="Write paragraph..." class="textarea">'+(bl.text||"")+'</textarea>';
+          if(bl.type==="quote") inner='<textarea data-bi="'+i+'" data-bk="text" rows="2" placeholder="Highlight quote..." class="textarea" style="border-left:4px solid var(--blue-primary)">'+(bl.text||"")+'</textarea>';
+          if(bl.type==="link") inner='<div class="grid-2"><input data-bi="'+i+'" data-bk="label" value="'+(bl.label||"").replace(/"/g,"&quot;")+'" placeholder="Button text (e.g. Book Now)" class="input"/><input data-bi="'+i+'" data-bk="url" value="'+(bl.url||"").replace(/"/g,"&quot;")+'" placeholder="Link URL (e.g. book.html or https://...)" class="input"/></div>';
+          if(bl.type==="image") inner='<div style="display:grid;gap:8px"><div class="grid-2"><input data-bi="'+i+'" data-bk="src" value="'+(bl.src&&bl.src.indexOf("data:")!==0?bl.src:"")+'" placeholder="Image URL / path" class="input"/><input data-bf="'+i+'" type="file" accept="image/*" class="input" style="padding:6px;background:#fff"/></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><select data-bi="'+i+'" data-bk="align" class="select" style="width:auto"><option value="center"'+(bl.align==="center"?" selected":"")+'>Position: Center</option><option value="left"'+(bl.align==="left"?" selected":"")+'>Position: Left</option><option value="right"'+(bl.align==="right"?" selected":"")+'>Position: Right</option></select><select data-bi="'+i+'" data-bk="width" class="select" style="width:auto"><option value="100%"'+(bl.width==="100%"?" selected":"")+'>Width: Full</option><option value="75%"'+(bl.width==="75%"?" selected":"")+'>Width: Large</option><option value="48%"'+(bl.width==="48%"?" selected":"")+'>Width: Half</option><option value="32%"'+(bl.width==="32%"?" selected":"")+'>Width: Small</option></select><input data-bi="'+i+'" data-bk="caption" value="'+(bl.caption||"").replace(/"/g,"&quot;")+'" placeholder="Optional caption" class="input" style="flex:1;min-width:140px"/></div>'+(bl.src?'<img src="'+fixP(bl.src)+'" style="max-height:90px;border-radius:10px;object-fit:cover"/>':'')+'</div>';
+          return '<div class="wp-block" draggable="true" data-bidx="'+i+'"><div class="wp-toolbar"><span class="drag-handle">⋮⋮ '+bl.type+' (Drag)</span><div style="display:flex;gap:6px"><button type="button" data-bmv="'+i+'" data-dir="-1" class="btn btn-sm btn-outline-blue" style="padding:4px 9px">↑</button><button type="button" data-bmv="'+i+'" data-dir="1" class="btn btn-sm btn-outline-blue" style="padding:4px 9px">↓</button><button type="button" data-brm="'+i+'" class="btn btn-sm btn-emergency" style="padding:4px 9px">✕</button></div></div>'+inner+'</div>';
+        }).join("");
+
+        area.querySelectorAll("[data-bi]").forEach(function(el){ el.oninput=function(){ window.__editBlogBlocks[Number(el.dataset.bi)][el.dataset.bk]=el.value; }; });
+        area.querySelectorAll("[data-bf]").forEach(function(el){ el.onchange=function(ev){ if(!ev.target.files[0])return; readFileAsDataUrl(ev.target.files[0],function(d){ window.__editBlogBlocks[Number(el.dataset.bf)].src=d; drawBlocks(); }); }; });
+        area.querySelectorAll("[data-brm]").forEach(function(b){ b.onclick=function(){ window.__editBlogBlocks.splice(Number(b.dataset.brm),1); drawBlocks(); }; });
+        area.querySelectorAll("[data-bmv]").forEach(function(b){ b.onclick=function(){ var i=Number(b.dataset.bmv), j=i+Number(b.dataset.dir); if(j<0||j>=window.__editBlogBlocks.length)return; var tmp=window.__editBlogBlocks[i]; window.__editBlogBlocks[i]=window.__editBlogBlocks[j]; window.__editBlogBlocks[j]=tmp; drawBlocks(); }; });
+        area.querySelectorAll(".wp-block").forEach(function(blk){
+          blk.ondragstart=function(){ dragIdx=Number(blk.dataset.bidx); blk.classList.add("dragging"); };
+          blk.ondragend=function(){ blk.classList.remove("dragging"); };
+          blk.ondragover=function(e){ e.preventDefault(); blk.classList.add("drag-over"); };
+          blk.ondragleave=function(){ blk.classList.remove("drag-over"); };
+          blk.ondrop=function(e){ e.preventDefault(); blk.classList.remove("drag-over"); var to=Number(blk.dataset.bidx); if(dragIdx>=0&&dragIdx!==to){ var moved=window.__editBlogBlocks.splice(dragIdx,1)[0]; window.__editBlogBlocks.splice(to,0,moved); drawBlocks(); } };
+        });
+      }
+      drawBlocks();
+
+      c.querySelectorAll("[data-addbl]").forEach(function(b){ b.onclick=function(){ var t=b.dataset.addbl; window.__editBlogBlocks.push(t==="image"?{id:"bl-"+Date.now(),type:"image",src:"",align:"center",width:"75%",caption:""}:t==="link"?{id:"bl-"+Date.now(),type:"link",label:"Book Consultation",url:"book.html"}:{id:"bl-"+Date.now(),type:t,text:""}); drawBlocks(); }; });
+      document.getElementById("blReset").onclick=function(){ window.__editBlogBlocks=[{id:"nb-1",type:"paragraph",text:""}]; render(); };
+      document.getElementById("blSavePub").onclick=function(){
+        var t=document.getElementById("blTitle").value.trim(); if(!t){alert("Enter an article title");return;}
+        var cur=window.getSadhuState(), id=document.getElementById("edBlId").value, cov=covData||document.getElementById("blCovUrl").value.trim()||"images/homehero2.jpeg";
+        var obj={ id:id||("b-"+Date.now()), title:t, category:document.getElementById("blCat").value||"Patient Guide", reviewer:document.getElementById("blRev").value||"Sadhu Clinical Team", date:new Date().toISOString().slice(0,10), readTime:"4 min read", coverImage:cov, excerpt:document.getElementById("blExc").value||"Health guide from Sadhu Hospital.", status:"Published", blocks:JSON.parse(JSON.stringify(window.__editBlogBlocks)) };
+        if(id){ cur.blogs=cur.blogs.map(function(x){return x.id===id?obj:x;}); } else { cur.blogs.unshift(obj); }
+        window.saveSadhuState(cur); window.logSadhuActivity("Developer","Published blog: "+t); window.__editBlogBlocks=[{id:"nb-1",type:"paragraph",text:""}]; render();
+      };
+      c.querySelectorAll("[data-bled]").forEach(function(b){ b.onclick=function(){ var x=window.getSadhuState().blogs.find(function(p){return p.id===b.dataset.bled;}); if(!x)return; document.getElementById("edBlId").value=x.id; document.getElementById("blTitle").value=x.title; document.getElementById("blCat").value=x.category; document.getElementById("blRev").value=x.reviewer; document.getElementById("blExc").value=x.excerpt; document.getElementById("blCovUrl").value=x.coverImage.indexOf("data:")===0?"":x.coverImage; window.__editBlogBlocks=JSON.parse(JSON.stringify(x.blocks||[{id:"p1",type:"paragraph",text:x.excerpt}])); drawBlocks(); document.getElementById("blFormHead").textContent="Editing Post: "+x.title; window.scrollTo({top:0,behavior:"smooth"}); }; });
+      c.querySelectorAll("[data-blst]").forEach(function(b){ b.onclick=function(){ var cur=window.getSadhuState(); cur.blogs.forEach(function(x){if(x.id===b.dataset.blst)x.status=x.status==="Published"?"Archived":"Published";}); window.saveSadhuState(cur); render(); }; });
+      c.querySelectorAll("[data-bldl]").forEach(function(b){ b.onclick=function(){ var cur=window.getSadhuState(); cur.blogs=cur.blogs.filter(function(x){return x.id!==b.dataset.bldl;}); window.saveSadhuState(cur); render(); }; });
+    }
+    else if(tab==="log"){
+      c.innerHTML='<div class="panel-box"><h2 style="margin:0 0 14px">Activity Audit Log</h2><div style="display:grid;gap:8px;font-size:12.5px">'+(st.activityLog||[]).map(function(l){return '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 14px;border-radius:10px;background:var(--blue-tint)"><span><strong style="color:var(--blue-primary)">'+l.actor+':</strong> '+l.action+'</span><span style="color:var(--text-muted)">'+l.timestamp+'</span></div>';}).join("")+'</div></div>';
+    }
+  }
+
+  document.getElementById("lgForm").onsubmit=function(e){
+    e.preventDefault();
+    var p=document.getElementById("lgPass").value;
+    if(p==="sadhu2026"){ mode="admin"; tab="dashboard"; }
+    else if(p==="sadhud2026"){ mode="dev"; tab="hero"; }
+    else { document.getElementById("lgErr").style.display="block"; return; }
+    document.getElementById("lgErr").style.display="none";
+    document.getElementById("lgLock").style.display="none";
+    document.getElementById("lgApp").style.display="block";
+    render();
+  };
+  document.getElementById("lgLogout").onclick=function(){ mode=null; document.getElementById("lgApp").style.display="none"; document.getElementById("lgLock").style.display="block"; document.getElementById("lgPass").value=""; };
+})();
+</script>
+</body>
+</html>
