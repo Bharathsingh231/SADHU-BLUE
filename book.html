@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment | SADHU MULTI SPECIALITY HOSPITAL AND REHABILITATION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body data-prefix="./">
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="./index.html" class="brand-lockup">
+        <div class="brand-emblem">
+          <img src="./images/sadhu-emblem.png" alt="Sadhu Hospital Emblem" />
+        </div>
+        <div>
+          <div class="brand-text-top">SADHU MULTI SPECIALITY HOSPITAL</div>
+          <div class="brand-text-sub">AND REHABILITATION</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="./index.html" class="nav-link ">Home</a><a href="./about.html" class="nav-link ">About</a><a href="./specialties.html" class="nav-link ">Specialities</a><a href="./doctors.html" class="nav-link ">Doctors</a><a href="./facilities.html" class="nav-link ">Facilities</a><a href="./blog.html" class="nav-link ">Blog</a><a href="./contact.html" class="nav-link ">Contact</a>
+        <a href="./operate.html" class="nav-link-ot">
+          <span class="pulse-ring-wrap" style="color:#0b63d6"></span>
+          Operate at Sadhu
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="globalSearchBtn" type="button" class="icon-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <a href="./emergency.html" class="btn btn-emergency btn-sm hide-sm">Emergency</a>
+        <a href="./book.html" class="btn btn-primary btn-sm hide-sm">Book Visit</a>
+        <button id="menuBtn" type="button" class="icon-btn hamburger" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="./operate.html" style="background:var(--blue-soft);color:var(--blue-primary);font-weight:800;text-align:center">Operate at Sadhu</a>
+      <a href="./index.html">Home</a><a href="./about.html">About</a><a href="./specialties.html">Specialities</a><a href="./doctors.html">Doctors</a><a href="./facilities.html">Facilities</a><a href="./blog.html">Blog</a><a href="./contact.html">Contact</a>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+        <a href="./emergency.html" class="btn btn-emergency btn-sm">Emergency</a>
+        <a href="./book.html" class="btn btn-primary btn-sm">Book Visit</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="searchModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:560px">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--blue-border)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b63d6" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Search specialities, surgeries or doctors..." style="border:0;outline:none;width:100%;font-size:14.5px" />
+        <button id="searchClose" type="button" class="icon-btn" style="width:32px;height:32px">✕</button>
+      </div>
+      <div id="searchResults" style="padding:18px 20px"></div>
+    </div>
+  </div>
+
+  <main>
+<section class="page-hero"><div class="container"><h1>Book an Appointment</h1><p>No OTP verification needed — fills in seconds, logs directly into Admin Pending Appointments, and opens WhatsApp.</p></div></section>
+<section class="section section-tint"><div class="container" style="max-width:720px"><div id="bookBox" class="panel-box">
+  <form id="bookForm" style="display:grid;gap:16px">
+    <div id="srvBanner" style="display:none;background:var(--blue-soft);border:1px solid var(--blue-border-strong);border-radius:12px;padding:12px 16px;font-size:13px;font-weight:700;color:var(--blue-navy)"></div>
+    <div class="grid-2">
+      <div class="form-field"><label>Speciality *</label><select id="bSpec" class="select"></select></div>
+      <div class="form-field"><label>Preferred Doctor</label><select id="bDoc" class="select"></select><span id="bDocHint" style="font-size:11.5px;color:var(--blue-primary);font-weight:700;margin-top:4px"></span></div>
+      <div class="form-field"><label>Preferred Date *</label><input id="bDate" type="date" value="2026-12-30" required class="input" /></div>
+      <div class="form-field"><label>Preferred Time *</label><select id="bTime" class="select"><option>09:30 AM</option><option selected>10:30 AM</option><option>11:30 AM</option><option>12:30 PM</option><option>04:30 PM</option><option>06:00 PM</option></select></div>
+      <div class="form-field"><label>Patient Full Name *</label><input id="bName" type="text" required placeholder="Full name" class="input" /></div>
+      <div class="form-field"><label>Mobile / WhatsApp Number *</label><input id="bMobile" type="tel" required placeholder="+91 98XXXXXXXX" class="input" /></div>
+    </div>
+    <div class="form-field"><label>Notes / Service Enquiry</label><textarea id="bNotes" rows="2" class="textarea" placeholder="Brief concern..."></textarea></div>
+    <label style="display:flex;gap:10px;align-items:flex-start;background:var(--blue-tint);padding:12px;border-radius:12px;font-size:12.5px;color:var(--text-body)"><input type="checkbox" required style="margin-top:3px"/><span>I consent to Sadhu Hospital contacting me on WhatsApp regarding this appointment.</span></label>
+    <button type="submit" class="btn btn-whatsapp" style="width:100%;padding:15px">Confirm &amp; Send on WhatsApp →</button>
+  </form>
+</div></div></section></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="brand-emblem" style="width:46px;height:46px"><img src="./images/sadhu-emblem.png" alt="Sadhu Logo"/></div>
+            <div>
+              <div style="font-weight:800;color:#fff;font-size:14px;line-height:1.2">SADHU MULTI SPECIALITY HOSPITAL</div>
+              <div style="font-size:10.5px;color:#7dd3fc;font-weight:700;letter-spacing:0.08em">AND REHABILITATION</div>
+            </div>
+          </div>
+          <p style="font-size:13.5px;color:#bfdbfe;margin:0;line-height:1.6">Bright, patient-first day-care surgical theatres, 24/7 ventilator ICU and integrated rehabilitation in Kachiguda, Hyderabad.</p>
+        </div>
+        <div>
+          <h4>Specialities &amp; Care</h4>
+          <ul>
+            <li><a href="./specialties.html">All 12 Specialities</a></li>
+            <li><a href="./rehabilitation.html">Rehabilitation Services</a></li>
+            <li><a href="./doctors.html">Doctors &amp; Team</a></li>
+            <li><a href="./facilities.html">Facilities</a></li>
+            <li><a href="./gallery.html">Gallery &amp; Videos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hospital Links</h4>
+          <ul>
+            <li><a href="./operate.html" style="color:#7dd3fc;font-weight:700">Operate at Sadhu</a></li>
+            <li><a href="./book.html">Book an Appointment</a></li>
+            <li><a href="./emergency.html" style="color:#fca5a5">24/7 Emergency &amp; Ambulance</a></li>
+            <li><a href="./patient-guide.html">Patient Guide &amp; FAQ</a></li>
+            <li><a href="./blog.html">Blog &amp; Health Guides</a></li>
+            <li><a href="./legal.html">Privacy &amp; Patient Rights</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit &amp; 24/7 Helpline</h4>
+          <ul>
+            <li><a data-contact="landline" href="tel:+914029345566" style="color:#fff;font-weight:700">+91 40 2934 5566</a></li>
+            <li><a data-contact="mobile" href="tel:+919963225333" style="color:#fff;font-weight:700">+91 99632 25333</a></li>
+            <li><a data-contact="email" href="mailto:sadhuhospitals@gmail.com">sadhuhospitals@gmail.com</a></li>
+            <li data-contact="hours" style="font-size:12px;color:#93c5fd">24/7 Emergency, Critical Care & Helpline · OPD: Mon–Sat, 9:00 AM – 8:00 PM</li>
+            <li data-contact="address" style="font-size:12.5px;color:#bfdbfe;line-height:1.5">Kachiguda Station Rd, beside D-Mart, opp. Kumar Theatre, Railway Quarters, Kachiguda, Hyderabad, Telangana 500027</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sadhu Multi Speciality Hospital and Rehabilitation, Kachiguda, Hyderabad.</span>
+        <span>Designed and developed by <a href="https://codevoper.com" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:800;text-decoration:underline">Codevoper</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Logo ONLY Floating Button -->
+  <a data-wa-link href="https://wa.me/919963225333" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6 0-5.9 4.8-10.6 10.7-10.6S26.6 10.1 26.6 16 21.9 26.6 16 26.6zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3s0-.5.1-.7c.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5s.1-.4 0-.5c-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.5 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.7-.4z"/></svg></a>
+
+  <div class="mobile-bar">
+    <a data-contact="mobile" href="tel:+919963225333" style="background:var(--blue-soft);color:var(--blue-navy)">Call</a>
+    <a data-wa-link href="https://wa.me/919963225333" target="_blank" style="background:#dcfce7;color:#15803d">WhatsApp</a>
+    <a href="./book.html" style="background:var(--blue-primary);color:#fff">Book Visit</a>
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script>
+(function(){
+  var st=window.getSadhuState(), spSel=document.getElementById("bSpec"), dSel=document.getElementById("bDoc"), dHint=document.getElementById("bDocHint"), q=new URLSearchParams(location.search);
+  var visibleSpecs=st.specialties.filter(function(s){return s.visible!==false;});
+  var mainSpecs=visibleSpecs.filter(function(s){return !s.isSub;});
+  var orderedSpecs=[];
+  mainSpecs.forEach(function(m){
+    orderedSpecs.push(m);
+    visibleSpecs.filter(function(x){return x.isSub && x.parentSlug===m.slug;}).forEach(function(sb){ orderedSpecs.push(sb); });
+  });
+  visibleSpecs.forEach(function(x){ if(orderedSpecs.indexOf(x)<0) orderedSpecs.push(x); });
+  spSel.innerHTML=orderedSpecs.map(function(s){return '<option value="'+window.escHtml(s.name)+'">'+(s.isSub?'↳ ':'')+window.escHtml(s.name)+'</option>';}).join("");
+
+  var activeDocs=st.doctors.filter(function(d){return d.active!==false;});
+  function norm(v){ return String(v||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); }
+  function doctorMatchesSpec(d, specObj){
+    if(!specObj) return true;
+    var targets=[norm(specObj.name), norm(specObj.fullTitle)];
+    if(specObj.isSub && specObj.parentSlug){
+      var par=st.specialties.find(function(x){return x.slug===specObj.parentSlug;});
+      if(par){ targets.push(norm(par.name)); targets.push(norm(par.fullTitle)); }
+    }
+    var docFields=[norm(d.specialty)].concat((d.tags||[]).map(norm));
+    return docFields.some(function(df){
+      if(!df) return false;
+      return targets.some(function(t){ return t && (df===t || df.indexOf(t)>=0 || t.indexOf(df)>=0); });
+    });
+  }
+  function filterDoctors(preferredDoc){
+    var selName=spSel.value;
+    var specObj=visibleSpecs.find(function(s){return s.name===selName;});
+    var matched=activeDocs.filter(function(d){ return doctorMatchesSpec(d, specObj); });
+    dSel.innerHTML='<option value="Any available specialist">Any available specialist</option>'+matched.map(function(d){return '<option value="'+window.escHtml(d.name)+'">'+window.escHtml(d.name)+'</option>';}).join("");
+    if(preferredDoc && matched.some(function(d){return d.name===preferredDoc;})) dSel.value=preferredDoc;
+    else dSel.value="Any available specialist";
+    if(dHint){
+      dHint.textContent = matched.length ? (matched.length+" specialist"+(matched.length>1?"s":"")+" available for "+selName) : "Our front desk will assign the specialist for "+selName;
+    }
+  }
+
+  var qSpec=q.get("specialty"), qDoc=q.get("doctor");
+  if(qSpec && orderedSpecs.some(function(s){return s.name===qSpec;})){
+    spSel.value=qSpec;
+  } else if(qDoc){
+    var targetDoc=activeDocs.find(function(d){return d.name===qDoc;});
+    if(targetDoc){
+      var matchingSpec=orderedSpecs.find(function(s){return doctorMatchesSpec(targetDoc, s);});
+      if(matchingSpec) spSel.value=matchingSpec.name;
+    }
+  }
+  filterDoctors(qDoc);
+  spSel.onchange=function(){ filterDoctors(""); };
+  var srv=q.get("service")||"";
+  if(srv){ var sb=document.getElementById("srvBanner"); sb.style.display="block"; sb.textContent="Selected service: "+srv; document.getElementById("bNotes").value="Requested service: "+srv; }
+  document.getElementById("bookForm").onsubmit=function(e){
+    e.preventDefault(); var cur=window.getSadhuState();
+    var rec={ id:"apt-"+Date.now(), reference:"SH-"+Math.floor(100000+Math.random()*900000), patientName:document.getElementById("bName").value, mobile:document.getElementById("bMobile").value, specialty:spSel.value, service:srv, doctorName:dSel.value, date:document.getElementById("bDate").value, timeSlot:document.getElementById("bTime").value, mode:"Booked", notes:document.getElementById("bNotes").value, status:"Pending", createdAt:new Date().toISOString() };
+    cur.appointments.unshift(rec); window.saveSadhuState(cur); window.sadhuPostApi(Object.assign({type:"appointment"}, rec)); window.logSadhuActivity("Booking Desk","New appointment: "+rec.patientName);
+    var wa="https://wa.me/"+(cur.contacts.whatsappNumber||"919963225333")+"?text="+encodeURIComponent("Hello Sadhu Hospital, new appointment request.\nRef: "+rec.reference+" (Pending)\nPatient: "+rec.patientName+"\nMobile: "+rec.mobile+"\nSpeciality: "+rec.specialty+(rec.service?"\nService: "+rec.service:"")+"\nDoctor: "+rec.doctorName+"\nSchedule: "+rec.date+" "+rec.timeSlot);
+    document.getElementById("bookBox").innerHTML='<div style="text-align:center;padding:16px 0"><div style="width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--blue-soft);color:var(--blue-primary);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800">✓</div><h2 style="margin:16px 0 8px">Appointment Request Submitted</h2><span class="pill pill-amber">Status: Pending · Ref: '+rec.reference+'</span><p style="font-size:13.5px;color:var(--text-body);margin:14px 0 22px">Sent to our Hospital Admin desk. Tap below if WhatsApp did not open automatically.</p><a href="'+wa+'" target="_blank" class="btn btn-whatsapp">Send on WhatsApp Now</a></div>';
+    window.open(wa,"_blank");
+  };
+})();
+</script>
+</body>
+</html>

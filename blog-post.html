@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article | SADHU MULTI SPECIALITY HOSPITAL AND REHABILITATION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body data-prefix="./">
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="./index.html" class="brand-lockup">
+        <div class="brand-emblem">
+          <img src="./images/sadhu-emblem.png" alt="Sadhu Hospital Emblem" />
+        </div>
+        <div>
+          <div class="brand-text-top">SADHU MULTI SPECIALITY HOSPITAL</div>
+          <div class="brand-text-sub">AND REHABILITATION</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="./index.html" class="nav-link ">Home</a><a href="./about.html" class="nav-link ">About</a><a href="./specialties.html" class="nav-link ">Specialities</a><a href="./doctors.html" class="nav-link ">Doctors</a><a href="./facilities.html" class="nav-link ">Facilities</a><a href="./blog.html" class="nav-link active">Blog</a><a href="./contact.html" class="nav-link ">Contact</a>
+        <a href="./operate.html" class="nav-link-ot">
+          <span class="pulse-ring-wrap" style="color:#0b63d6"></span>
+          Operate at Sadhu
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="globalSearchBtn" type="button" class="icon-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <a href="./emergency.html" class="btn btn-emergency btn-sm hide-sm">Emergency</a>
+        <a href="./book.html" class="btn btn-primary btn-sm hide-sm">Book Visit</a>
+        <button id="menuBtn" type="button" class="icon-btn hamburger" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="./operate.html" style="background:var(--blue-soft);color:var(--blue-primary);font-weight:800;text-align:center">Operate at Sadhu</a>
+      <a href="./index.html">Home</a><a href="./about.html">About</a><a href="./specialties.html">Specialities</a><a href="./doctors.html">Doctors</a><a href="./facilities.html">Facilities</a><a href="./blog.html">Blog</a><a href="./contact.html">Contact</a>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+        <a href="./emergency.html" class="btn btn-emergency btn-sm">Emergency</a>
+        <a href="./book.html" class="btn btn-primary btn-sm">Book Visit</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="searchModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:560px">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--blue-border)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b63d6" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Search specialities, surgeries or doctors..." style="border:0;outline:none;width:100%;font-size:14.5px" />
+        <button id="searchClose" type="button" class="icon-btn" style="width:32px;height:32px">✕</button>
+      </div>
+      <div id="searchResults" style="padding:18px 20px"></div>
+    </div>
+  </div>
+
+  <main>
+<div class="read-progress-track"><div id="readProgBar" class="read-progress-bar"></div></div>
+<article id="bpRoot"></article>
+<div id="copyToast" class="copy-toast">Article link copied!</div></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="brand-emblem" style="width:46px;height:46px"><img src="./images/sadhu-emblem.png" alt="Sadhu Logo"/></div>
+            <div>
+              <div style="font-weight:800;color:#fff;font-size:14px;line-height:1.2">SADHU MULTI SPECIALITY HOSPITAL</div>
+              <div style="font-size:10.5px;color:#7dd3fc;font-weight:700;letter-spacing:0.08em">AND REHABILITATION</div>
+            </div>
+          </div>
+          <p style="font-size:13.5px;color:#bfdbfe;margin:0;line-height:1.6">Bright, patient-first day-care surgical theatres, 24/7 ventilator ICU and integrated rehabilitation in Kachiguda, Hyderabad.</p>
+        </div>
+        <div>
+          <h4>Specialities &amp; Care</h4>
+          <ul>
+            <li><a href="./specialties.html">All 12 Specialities</a></li>
+            <li><a href="./rehabilitation.html">Rehabilitation Services</a></li>
+            <li><a href="./doctors.html">Doctors &amp; Team</a></li>
+            <li><a href="./facilities.html">Facilities</a></li>
+            <li><a href="./gallery.html">Gallery &amp; Videos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hospital Links</h4>
+          <ul>
+            <li><a href="./operate.html" style="color:#7dd3fc;font-weight:700">Operate at Sadhu</a></li>
+            <li><a href="./book.html">Book an Appointment</a></li>
+            <li><a href="./emergency.html" style="color:#fca5a5">24/7 Emergency &amp; Ambulance</a></li>
+            <li><a href="./patient-guide.html">Patient Guide &amp; FAQ</a></li>
+            <li><a href="./blog.html">Blog &amp; Health Guides</a></li>
+            <li><a href="./legal.html">Privacy &amp; Patient Rights</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit &amp; 24/7 Helpline</h4>
+          <ul>
+            <li><a data-contact="landline" href="tel:+914029345566" style="color:#fff;font-weight:700">+91 40 2934 5566</a></li>
+            <li><a data-contact="mobile" href="tel:+919963225333" style="color:#fff;font-weight:700">+91 99632 25333</a></li>
+            <li><a data-contact="email" href="mailto:sadhuhospitals@gmail.com">sadhuhospitals@gmail.com</a></li>
+            <li data-contact="hours" style="font-size:12px;color:#93c5fd">24/7 Emergency, Critical Care & Helpline · OPD: Mon–Sat, 9:00 AM – 8:00 PM</li>
+            <li data-contact="address" style="font-size:12.5px;color:#bfdbfe;line-height:1.5">Kachiguda Station Rd, beside D-Mart, opp. Kumar Theatre, Railway Quarters, Kachiguda, Hyderabad, Telangana 500027</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sadhu Multi Speciality Hospital and Rehabilitation, Kachiguda, Hyderabad.</span>
+        <span>Designed and developed by <a href="https://codevoper.com" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:800;text-decoration:underline">Codevoper</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Logo ONLY Floating Button -->
+  <a data-wa-link href="https://wa.me/919963225333" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6 0-5.9 4.8-10.6 10.7-10.6S26.6 10.1 26.6 16 21.9 26.6 16 26.6zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3s0-.5.1-.7c.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5s.1-.4 0-.5c-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.5 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.7-.4z"/></svg></a>
+
+  <div class="mobile-bar">
+    <a data-contact="mobile" href="tel:+919963225333" style="background:var(--blue-soft);color:var(--blue-navy)">Call</a>
+    <a data-wa-link href="https://wa.me/919963225333" target="_blank" style="background:#dcfce7;color:#15803d">WhatsApp</a>
+    <a href="./book.html" style="background:var(--blue-primary);color:#fff">Book Visit</a>
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script>
+(function(){
+  var st=window.getSadhuState(), published=st.blogs.filter(function(b){return b.status==="Published";});
+  var q=new URLSearchParams(location.search), id=q.get("id");
+  var post = st.blogs.find(function(b){return b.id===id;}) || published[0] || st.blogs[0];
+  var root=document.getElementById("bpRoot");
+  if(!post){ root.innerHTML='<section class="section"><div class="container" style="text-align:center"><h1>Article not found</h1><a href="blog.html" class="btn btn-primary">← Back to Blogs</a></div></section>'; return; }
+  document.title = post.title + " — Sadhu Multi Speciality Hospital and Rehabilitation";
+  var rt = window.sadhuCalcReadTime(post);
+  var related = published.filter(function(b){return b.id!==post.id;}).slice(0,3);
+  var relHtml = related.length ? '<section class="section section-tint"><div class="container"><div class="section-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px"><div><div class="eyebrow">Continue Reading</div><h2 class="section-title" style="font-size:28px">More Health Guides</h2></div><a href="blog.html" class="btn btn-outline-blue btn-sm">All Articles →</a></div><div class="grid-3">' + related.map(function(b){
+    return '<a href="blog-post.html?id='+encodeURIComponent(b.id)+'" class="card blog-card-link"><div class="card-img-wrap"><img src="'+window.sadhuImgUrl(b.coverImage,"")+'" alt="'+b.title+'" class="card-img" style="height:190px"/></div><div class="card-body"><div><span class="pill">'+b.category+'</span><h3 style="font-size:17px;margin:10px 0 6px;color:var(--blue-navy)">'+b.title+'</h3><p style="font-size:13px;color:var(--text-body);margin:0">'+b.excerpt+'</p></div><span style="color:var(--blue-primary);font-size:12.5px;font-weight:800;margin-top:14px">Read Full Article →</span></div></a>';
+  }).join("") + '</div></div></section>' : '';
+  var waShare = "https://wa.me/?text=" + encodeURIComponent(post.title + " — " + location.href);
+  root.innerHTML =
+    '<header class="blog-hero-header"><div class="container"><div class="blog-article-wrap">' +
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px"><a href="blog.html" style="font-size:13px;font-weight:800;color:var(--blue-primary)">← All Health Guides</a><span style="color:var(--text-muted)">/</span><span class="pill">'+post.category+'</span></div>' +
+      '<h1 style="font-size:clamp(28px,4vw,44px);font-weight:800;color:var(--blue-navy);line-height:1.15;margin:0">'+post.title+'</h1>' +
+      '<p style="font-size:17px;color:var(--text-body);line-height:1.6;margin:14px 0 0;max-width:740px">'+(post.excerpt||"")+'</p>' +
+      '<div class="blog-meta-row">' +
+        '<div class="blog-reviewer-chip"><img src="images/sadhu-emblem.png" alt="Sadhu Hospital"/><span><strong style="color:var(--blue-navy)">'+post.reviewer+'</strong><span style="color:var(--text-muted);font-size:11.5px;display:block;line-height:1.1">Clinician Reviewer</span></span></div>' +
+        '<span>📅 '+(post.date||"")+'</span>' +
+        '<span>⏱ '+rt+'</span>' +
+        (post.status!=="Published" ? '<span class="pill pill-amber">'+post.status+' Preview</span>' : '') +
+      '</div>' +
+    '</div></div></header>' +
+    '<section style="padding:0 0 64px;background:#fff"><div class="container"><div class="blog-article-wrap">' +
+      '<img src="'+window.sadhuImgUrl(post.coverImage,"")+'" alt="'+post.title+'" class="blog-cover-full"/>' +
+      '<div class="blog-body-card">' +
+        window.renderBlogBlocks(post, "") +
+        '<div class="share-row">' +
+          '<div style="font-size:13px;font-weight:800;color:var(--blue-navy)">Found this guide helpful? Share it:</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+            '<a href="'+waShare+'" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">Share on WhatsApp</a>' +
+            '<button type="button" id="copyPostBtn" class="btn btn-outline-blue btn-sm">Copy Link</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="blog-cta-card">' +
+        '<div><span class="pill" style="background:rgba(255,255,255,0.18);color:#fff;margin-bottom:8px">Need Clinical Guidance?</span><h2 style="margin:4px 0 6px;font-size:24px;color:#fff">Consult a Specialist at Sadhu Hospital</h2><p style="margin:0;color:#dbeafe;font-size:14px">Same-day consultations, minor &amp; day-care surgeries, and integrated rehabilitation in Kachiguda.</p></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px"><a href="book.html" class="btn btn-white btn-sm">Book Appointment →</a><a data-contact="mobile" href="tel:+919963225333" class="btn btn-outline-blue btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.45)">+91 99632 25333</a></div>' +
+      '</div>' +
+    '</div></div></section>' +
+    relHtml;
+  document.getElementById("copyPostBtn").onclick=function(){
+    var t=document.getElementById("copyToast");
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(location.href).catch(function(){}); }
+    t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  };
+  var bar=document.getElementById("readProgBar");
+  window.addEventListener("scroll", function(){
+    var h=document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 100;
+    bar.style.width = pct + "%";
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
